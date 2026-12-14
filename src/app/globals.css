@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { background: #F6EEE6; color: #1A0F0F; overflow-x: clip; }
+
+/* Marquee: track holds two identical groups; shifting -50% loops seamlessly */
+@keyframes marquee-x { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.marquee-track { display: flex; width: max-content; will-change: transform; animation: marquee-x var(--marquee-speed, 30s) linear infinite; animation-direction: var(--marquee-dir, normal); }
+.marquee-pause:hover .marquee-track { animation-play-state: paused; }
+.text-outline { -webkit-text-stroke: 2px currentColor; color: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Notch tabs: a white tab sitting in the corner of the padded hero frame,
+   with concave fillets where it meets the image (as in the reference). */
+.notch { --r: 22px; position: relative; background: #fff; }
+.notch::before, .notch::after { content: ""; position: absolute; width: var(--r); height: var(--r); pointer-events: none; }
+.notch-tl::before { left: 100%; top: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-tl::after  { left: 0; top: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-br::before { right: 0; bottom: 100%; background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch-br::after  { right: 100%; bottom: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), #fff var(--r)); }
+.notch.is-pill::before, .notch.is-pill::after { display: none; }
+
+
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
