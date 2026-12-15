@@ -6,79 +6,37 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiChevronDown, FiArrowUpRight } from "react-icons/fi";
+
 import { navLinks } from "@/data/navigation";
 import Logo from "@/components/common/Logo";
-
-
-const services = [
-  {
-    title: "Smart Security & Access",
-    href: "/services/smart-security-access",
-    items: "CCTV Cameras · Video Doorbells · Smart Locks · Alarm Systems · Sensors",
-  },
-  {
-    title: "Window Films & Glass Protection",
-    href: "/services/window-films",
-    items: "Security Films · Privacy Films · Solar Films · Frosted Films · UV Protection",
-  },
-  {
-    title: "Surface Protection / PPF",
-    href: "/services/surface-protection",
-    items: "Countertop PPF · Kitchen Protection · Marble & Quartz · Appliance Protection",
-  },
-  {
-    title: "Wraps & Surface Customization",
-    href: "/services/wraps-customization",
-    items: "Kitchen Wraps · Countertop Wraps · Appliance Wraps · Wall Wraps · Office Wraps",
-  },
-  {
-    title: "Signs, Stickers & Decals",
-    href: "/services/signs-graphics",
-    items: "Business Signs · Window Graphics · Wall Decals · Custom Stickers · Signage",
-  },
-  {
-    title: "Blinds & Window Coverings",
-    href: "/services/blinds-window-coverings",
-    items: "Roller Blinds · Zebra Blinds · Blackout Blinds · Motorized Blinds · Smart Shades",
-  },
-  {
-    title: "Smart Lighting",
-    href: "/services/smart-lighting",
-    items: "LED Lighting · Ambient Lighting · Accent Lighting · Smart Switches · Motion Lighting",
-  },
-  {
-    title: "Audio & Entertainment",
-    href: "/services/audio-entertainment",
-    items: "Ceiling Speakers · Multi-Room Audio · TV Mounting · Home Theatre · Cable Management",
-  },
-  {
-    title: "Smart Home & Connectivity",
-    href: "/services/smart-home",
-    items: "Mesh Wi-Fi · Smart Thermostats · Device Integration · Smart Garage · Networking",
-  },
-  {
-    title: "Property Care",
-    href: "/services/property-care",
-    items: "Residential Cleaning · Commercial Cleaning · Storefront Glass · Window Maintenance",
-  },
-  {
-    title: "Commercial Property Solutions",
-    href: "/services/commercial-solutions",
-    items: "Office Branding · Commercial Security · Privacy Films · Signage · Lighting",
-  },
-];
-
+import { useSiteData } from "@/context/SiteDataContext";
 
 export default function Navbar() {
+  const siteData = useSiteData();
+
+  const services = siteData.services || [];
+  const loading = siteData.servicesLoading ?? siteData.loading ?? false;
+  const error = siteData.servicesError ?? siteData.error ?? null;
+
   const pathname = usePathname();
 
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState(null);
   const [scrolled, setScrolled] = useState(false);
-
-  // Keep desktop and mobile dropdown states separate
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+
+  // Only show enabled services, sorted by their database order.
+  const serviceList = Array.isArray(services)
+    ? services
+        .filter(
+          (service) =>
+            service.enabled !== false &&
+            service.slug &&
+            service.title
+        )
+        .sort((a, b) => (a.order || 0) - (b.order || 0))
+    : [];
 
   useEffect(() => {
     let raf = 0;
@@ -112,7 +70,10 @@ export default function Navbar() {
 
   const isActive = (href) => {
     if (href.includes("#")) return false;
-    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+    return href === "/"
+      ? pathname === "/"
+      : pathname.startsWith(href);
   };
 
   const isProducts = (label) =>
@@ -124,6 +85,89 @@ export default function Navbar() {
     setMobileServicesOpen(false);
   };
 
+  const closeDesktopMenu = () => {
+    setDesktopServicesOpen(false);
+    setHover(null);
+  };
+
+  const renderServiceLinks = (mobile = false) => {
+    if (loading) {
+      return (
+        <p className="px-3 py-4 text-xs text-ink/50">
+          Loading services...
+        </p>
+      );
+    }
+
+    if (error) {
+      return (
+        <p className="px-3 py-4 text-xs text-red-600">
+          Unable to load services.
+        </p>
+      );
+    }
+
+    if (!serviceList.length) {
+      return (
+        <p className="px-3 py-4 text-xs text-ink/50">
+          No services available.
+        </p>
+      );
+    }
+
+    return serviceList.map((service) => {
+      const href = `/services/${service.slug}`;
+
+      const items = (Array.isArray(service.services) ? service.services : [])
+        .filter((item) => item.enabled !== false)
+        .map((item) => item.title)
+        .filter(Boolean)
+        .join(" · ");
+
+      return (
+        <Link
+          key={service._id || service.slug}
+          href={href}
+          onClick={mobile ? closeMobileMenu : closeDesktopMenu}
+          className={
+            mobile
+              ? `group flex items-center justify-between gap-3 rounded-lg px-3 py-3 text-[13px] font-medium transition ${
+                  pathname === href
+                    ? "bg-white text-brand"
+                    : "text-ink/75 hover:bg-white hover:text-brand"
+                }`
+              : `group block rounded-xl p-3 transition-colors duration-300 ${
+                  pathname === href
+                    ? "bg-brand/10"
+                    : "hover:bg-paper"
+                }`
+          }
+        >
+          {mobile ? (
+            <>
+              <span>{service.title}</span>
+              <FiArrowUpRight className="shrink-0 text-brand opacity-50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+            </>
+          ) : (
+            <>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <h4 className="min-w-0 truncate text-sm font-bold text-ink transition group-hover:text-brand">
+                  {service.title}
+                </h4>
+
+                <FiArrowUpRight className="shrink-0 text-sm text-brand opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
+              </div>
+
+              <p className="line-clamp-2 text-xs leading-relaxed text-ink/60">
+                {items || service.shortDescription || service.description}
+              </p>
+            </>
+          )}
+        </Link>
+      );
+    });
+  };
+
   return (
     <header className="absolute left-3 top-3 z-50 md:left-5 md:top-5">
       <nav
@@ -133,9 +177,7 @@ export default function Navbar() {
           setDesktopServicesOpen(false);
         }}
         className={`notch notch-tl relative transition-all duration-500 ${
-          pill
-            ? "rounded-full "
-            : "rounded-br-[22px]"
+          pill ? "rounded-full" : "rounded-br-[22px]"
         }`}
       >
         {/* Main Navigation */}
@@ -146,39 +188,45 @@ export default function Navbar() {
               : "py-3 pl-4 pr-3 md:py-3.5 md:pl-5 md:pr-5"
           }`}
         >
-          <Link href="/" aria-label="Property Treat Canada home" onClick={closeMobileMenu}>
+          <Link
+            href="/"
+            aria-label="Property Treat Canada home"
+            onClick={closeMobileMenu}
+          >
             <Logo className="h-6 w-auto md:h-7" />
           </Link>
 
           {/* Desktop Navigation */}
           <ul className="hidden items-center gap-0.5 md:flex">
-            {navLinks.map((l) => {
-              const active = isActive(l.href);
-              const hasDropdown = isProducts(l.label);
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              const hasDropdown = isProducts(link.label);
 
               return (
-                <li key={l.label} className="relative">
+                <li key={link.label} className="relative">
                   {hasDropdown ? (
                     <button
                       type="button"
                       onMouseEnter={() => {
-                        setHover(l.label);
+                        setHover(link.label);
                         setDesktopServicesOpen(true);
                       }}
-                      onClick={() =>
-                        setDesktopServicesOpen((v) => !v)
-                      }
+                      onClick={() => {
+                        setDesktopServicesOpen((value) => !value);
+                        setHover(link.label);
+                      }}
                       aria-expanded={desktopServicesOpen}
                       aria-haspopup="true"
                       className={`relative z-10 flex items-center gap-1 px-3.5 py-2 text-[13px] font-semibold transition-colors ${
                         desktopServicesOpen ||
-                        hover === l.label ||
+                        hover === link.label ||
                         pathname.startsWith("/services")
                           ? "text-brand"
                           : "text-ink/75"
                       }`}
                     >
-                      {l.label}
+                      {link.label}
+
                       <FiChevronDown
                         className={`transition-transform duration-300 ${
                           desktopServicesOpen ? "rotate-180" : ""
@@ -187,22 +235,22 @@ export default function Navbar() {
                     </button>
                   ) : (
                     <Link
-                      href={l.href}
+                      href={link.href}
                       onMouseEnter={() => {
-                        setHover(l.label);
+                        setHover(link.label);
                         setDesktopServicesOpen(false);
                       }}
                       className={`relative z-10 block px-3.5 py-2 text-[13px] font-semibold transition-colors ${
-                        active || hover === l.label
+                        active || hover === link.label
                           ? "text-brand"
                           : "text-ink/75"
                       }`}
                     >
-                      {l.label}
+                      {link.label}
                     </Link>
                   )}
 
-                  {hover === l.label && (
+                  {hover === link.label && (
                     <motion.span
                       layoutId="nav-hover"
                       className="absolute inset-0 rounded-full bg-brand/10"
@@ -233,7 +281,7 @@ export default function Navbar() {
             aria-controls="mobile-navigation"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => {
-              setOpen((v) => !v);
+              setOpen((value) => !value);
               setMobileServicesOpen(false);
             }}
           >
@@ -252,7 +300,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Desktop Mega Dropdown */}
+        {/* Desktop Services Dropdown */}
         <AnimatePresence>
           {desktopServicesOpen && (
             <motion.div
@@ -262,52 +310,33 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               className="absolute left-0 top-full z-50 hidden w-[min(880px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-brand/10 bg-white p-6 shadow-[0_20px_70px_rgba(26,15,15,0.15)] md:block"
             >
-              {/* Dropdown Header */}
               <div className="mb-5 flex items-end justify-between gap-5 border-b border-brand/10 pb-5">
                 <div>
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-brand">
                     Property Treat Canada
                   </p>
+
                   <h3 className="text-xl font-semibold text-ink">
                     Everything Your Property Needs
                   </h3>
+
                   <p className="mt-1 text-xs text-ink/55">
                     Protect · Secure · Style · Automate
                   </p>
                 </div>
 
-                {/* <Link
+                <Link
                   href="/services"
+                  onClick={closeDesktopMenu}
                   className="flex shrink-0 items-center gap-1 text-xs font-semibold text-brand transition hover:text-brand-deep"
                 >
-                  View All Services <FiArrowUpRight />
-                </Link> */}
+                  View All Services
+                  <FiArrowUpRight />
+                </Link>
               </div>
 
-              {/* Service Categories */}
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
-                {services.map((service) => (
-                  <Link
-                    key={service.title}
-                    href={service.href}
-                  className={`group rounded-xl p-3 transition-colors duration-300 ${
-  pathname === service.href
-    ? "bg-brand/10"
-    : "hover:bg-paper"
-}`}   >
-                    <div className="mb-1 flex items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-ink transition group-hover:text-brand">
-                        {service.title}
-                      </h4>
-
-                      <FiArrowUpRight className="shrink-0 text-sm text-brand opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-                    </div>
-
-                    <p className="text-xs leading-[1.8] text-ink/60">
-                      {service.items}
-                    </p>
-                  </Link>
-                ))}
+                {renderServiceLinks()}
               </div>
             </motion.div>
           )}
@@ -325,18 +354,18 @@ export default function Navbar() {
               className="absolute left-0 top-full z-50 mt-3 max-h-[calc(100dvh-6rem)] w-[calc(100vw-1.5rem)] max-w-[380px] overflow-y-auto overscroll-contain rounded-2xl border border-black/5 bg-white p-3 shadow-[0_20px_60px_rgba(0,0,0,0.18)] ring-1 ring-black/5 md:hidden"
             >
               <div className="space-y-1">
-                {navLinks.map((l) => {
-                  const hasDropdown = isProducts(l.label);
-                  const active = isActive(l.href);
+                {navLinks.map((link) => {
+                  const hasDropdown = isProducts(link.label);
+                  const active = isActive(link.href);
 
                   return (
-                    <div key={l.label}>
+                    <div key={link.label}>
                       {hasDropdown ? (
                         <>
                           <button
                             type="button"
                             onClick={() =>
-                              setMobileServicesOpen((v) => !v)
+                              setMobileServicesOpen((value) => !value)
                             }
                             className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-semibold transition ${
                               mobileServicesOpen ||
@@ -347,7 +376,7 @@ export default function Navbar() {
                             aria-expanded={mobileServicesOpen}
                             aria-controls="mobile-services-dropdown"
                           >
-                            <span>{l.label}</span>
+                            <span>{link.label}</span>
 
                             <FiChevronDown
                               className={`shrink-0 transition-transform duration-300 ${
@@ -367,24 +396,18 @@ export default function Navbar() {
                                 className="overflow-hidden"
                               >
                                 <div className="mx-2 mb-2 mt-1 rounded-xl bg-paper/80 p-2">
-                               
                                   <div className="max-h-[42dvh] space-y-1 overflow-y-auto overscroll-contain">
-                                    {services.map((service) => (
-                                      <Link
-                                        key={service.href}
-                                        href={service.href}
-                                        onClick={closeMobileMenu}
-                                        className={`group flex items-center justify-between gap-3 rounded-lg px-3 py-3 text-[13px] font-medium transition ${
-                                          pathname === service.href
-                                            ? "bg-white text-brand"
-                                            : "text-ink/75 hover:bg-white hover:text-brand"
-                                        }`}
-                                      >
-                                        <span>{service.title}</span>
-                                        <FiArrowUpRight className="shrink-0 text-brand opacity-50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                                      </Link>
-                                    ))}
+                                    {renderServiceLinks(true)}
                                   </div>
+
+                                  <Link
+                                    href="/services"
+                                    onClick={closeMobileMenu}
+                                    className="mt-2 flex items-center justify-between rounded-lg bg-white px-3 py-3 text-[12px] font-semibold text-brand"
+                                  >
+                                    View All Services
+                                    <FiArrowUpRight />
+                                  </Link>
                                 </div>
                               </motion.div>
                             )}
@@ -392,7 +415,7 @@ export default function Navbar() {
                         </>
                       ) : (
                         <Link
-                          href={l.href}
+                          href={link.href}
                           onClick={closeMobileMenu}
                           className={`block rounded-xl px-4 py-3.5 text-sm font-semibold transition ${
                             active
@@ -400,15 +423,13 @@ export default function Navbar() {
                               : "text-ink/80 hover:bg-paper hover:text-brand"
                           }`}
                         >
-                          {l.label}
+                          {link.label}
                         </Link>
                       )}
                     </div>
                   );
                 })}
               </div>
-
-            
             </motion.div>
           )}
         </AnimatePresence>

@@ -4,9 +4,14 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "../../lib/gsap";
-import { pillars } from "../data/pillars";
-import { services as defaultServices } from "../data/services";
-import { FiLayers, FiLock, FiShield, FiZap } from "react-icons/fi";
+import { useSiteData } from "@/context/SiteDataContext";
+
+import {
+  FiLayers,
+  FiLock,
+  FiShield,
+  FiZap,
+} from "react-icons/fi";
 
 const themes = {
   protect: {
@@ -58,11 +63,7 @@ const themes = {
   },
 };
 
-export default function BrandPillars({
-  services = defaultServices,
-}) {
-  const serviceList = Array.isArray(services) ? services : [];
-
+export default function BrandPillars() {
   const section = useRef(null);
   const track = useRef(null);
   const bar = useRef(null);
@@ -70,13 +71,23 @@ export default function BrandPillars({
   const [horizontal, setHorizontal] = useState(false);
   const [activeSlides, setActiveSlides] = useState({});
 
+  const {
+    pillars,
+    pillarsLoading,
+    pillarsError,
+  } = useSiteData();
+
+  const pillarList = Array.isArray(pillars) ? pillars : [];
+
   // Automatic image slideshow
   useEffect(() => {
+    if (!pillarList.length) return;
+
     const interval = setInterval(() => {
       setActiveSlides((previous) => {
         const next = { ...previous };
 
-        pillars.forEach((pillar) => {
+        pillarList.forEach((pillar) => {
           const images = Array.isArray(pillar.images)
             ? pillar.images
             : [];
@@ -92,7 +103,7 @@ export default function BrandPillars({
     }, 1800);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [pillarList]);
 
   // Desktop horizontal scroll enhancement
   useEffect(() => {
@@ -110,11 +121,21 @@ export default function BrandPillars({
 
   // GSAP pinned horizontal scrolling
   useEffect(() => {
-    if (!horizontal || !section.current || !track.current) return;
+    if (
+      !horizontal ||
+      !pillarList.length ||
+      !section.current ||
+      !track.current
+    ) {
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const dist = () =>
-        Math.max(0, track.current.scrollWidth - window.innerWidth);
+        Math.max(
+          0,
+          track.current.scrollWidth - window.innerWidth
+        );
 
       gsap.to(track.current, {
         x: () => -dist(),
@@ -126,9 +147,11 @@ export default function BrandPillars({
           start: "top top",
           end: () => "+=" + dist(),
           invalidateOnRefresh: true,
+
           onUpdate: (self) => {
             if (bar.current) {
-              bar.current.style.transform = `scaleX(${self.progress})`;
+              bar.current.style.transform =
+                `scaleX(${self.progress})`;
             }
           },
         },
@@ -136,7 +159,31 @@ export default function BrandPillars({
     }, section);
 
     return () => ctx.revert();
-  }, [horizontal]);
+  }, [horizontal, pillarList.length]);
+
+  if (pillarsLoading) {
+    return (
+      <section className="flex min-h-[50vh] items-center justify-center">
+        <p className="text-sm text-[#77716C]">
+          Loading property solutions...
+        </p>
+      </section>
+    );
+  }
+
+  if (pillarsError) {
+    return (
+      <section className="flex min-h-[30vh] items-center justify-center">
+        <p className="text-sm text-[#77716C]">
+          Unable to load property solutions.
+        </p>
+      </section>
+    );
+  }
+
+  if (!pillarList.length) {
+    return null;
+  }
 
   return (
     <section
@@ -149,19 +196,27 @@ export default function BrandPillars({
       <div
         ref={track}
         className={`flex ${
-          horizontal ? "h-full w-max flex-row" : "flex-col"
+          horizontal
+            ? "h-full w-max flex-row"
+            : "flex-col"
         }`}
       >
-        {pillars.map((p, index) => {
+        {pillarList.map((p, index) => {
           const t = themes[p.id] || themes.protect;
 
-          const included = (p.slugs || [])
-            .map((slug) =>
-              serviceList.find((s) => s.slug === slug)
-            )
-            .filter(Boolean);
+          const included = Array.isArray(p.services)
+            ? p.services.filter(
+                (service) =>
+                  service &&
+                  typeof service === "object" &&
+                  service.enabled !== false
+              )
+            : [];
 
-          const images = Array.isArray(p.images) ? p.images : [];
+          const images = Array.isArray(p.images)
+            ? p.images.filter(Boolean)
+            : [];
+
           const activeIndex =
             images.length > 0
               ? (activeSlides[p.id] || 0) % images.length
@@ -171,7 +226,7 @@ export default function BrandPillars({
 
           return (
             <article
-              key={p.id}
+              key={p._id || p.id}
               className={`
                 relative flex flex-col justify-between
                 overflow-hidden px-5 py-16 md:px-10
@@ -192,7 +247,8 @@ export default function BrandPillars({
                 </p>
 
                 <span className={`text-xs tracking-[0.2em] ${t.muted}`}>
-                  0{index + 1} / 04
+                  {String(index + 1).padStart(2, "0")} /{" "}
+                  {String(pillarList.length).padStart(2, "0")}
                 </span>
               </div>
 
@@ -219,10 +275,10 @@ export default function BrandPillars({
                       ${t.rule}
                     `}
                   >
-                    {included.map((s) => (
-                      <li key={s.slug}>
+                    {included.map((service) => (
+                      <li key={service._id || service.slug}>
                         <Link
-                          href={`/services/${s.slug}`}
+                          href={`/services/${service.slug}`}
                           className={`
                             u-link inline-block py-1.5
                             text-base font-semibold transition-opacity
@@ -230,14 +286,14 @@ export default function BrandPillars({
                             ${t.link}
                           `}
                         >
-                          {s.title}
+                          {service.title}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Larger slideshow image - layout preserved */}
+                {/* Slideshow image */}
                 <div className="relative h-[380px] w-full overflow-hidden bg-[#D5D0C8] sm:h-[480px] lg:h-[min(68vh,620px)]">
                   {currentImage && (
                     <img
@@ -249,15 +305,13 @@ export default function BrandPillars({
                     />
                   )}
 
-                  {/* Image overlay */}
                   <div className="absolute inset-0 bg-black/10" />
 
-                  {/* Image number */}
                   <span className="absolute bottom-5 right-5 text-sm tracking-widest text-white">
-                    PROPERTY TREAT / 0{index + 1}
+                    PROPERTY TREAT /{" "}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  {/* Slideshow counter */}
                   {images.length > 1 && (
                     <span className="absolute bottom-5 left-5 text-sm tracking-widest text-white">
                       {String(activeIndex + 1).padStart(2, "0")} /{" "}
@@ -271,7 +325,7 @@ export default function BrandPillars({
         })}
       </div>
 
-      {/* Scroll progress indicator */}
+      {/* Scroll progress */}
       {horizontal && (
         <div
           aria-hidden="true"
@@ -285,7 +339,7 @@ export default function BrandPillars({
         </div>
       )}
 
-      {/* Smooth slideshow transition */}
+      {/* Slideshow transition */}
       <style jsx>{`
         .pillar-slide {
           animation: pillarFade 1.1s ease both;
@@ -312,10 +366,6 @@ export default function BrandPillars({
   );
 }
 
-
-
-
-
 // "use client";
 
 // import { useEffect, useRef, useState } from "react";
@@ -324,7 +374,6 @@ export default function BrandPillars({
 // import { pillars } from "../data/pillars";
 // import { services as defaultServices } from "../data/services";
 // import { FiLayers, FiLock, FiShield, FiZap } from "react-icons/fi";
-
 
 // const themes = {
 //   protect: {
@@ -375,7 +424,6 @@ export default function BrandPillars({
 //     icon: FiZap,
 //   },
 // };
-
 
 // const pillarImages = {
 //   protect:
