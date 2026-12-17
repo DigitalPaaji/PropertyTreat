@@ -10,21 +10,18 @@ export default function ServiceProductGrid({ service }) {
       <div className="mx-auto max-w-[1500px]">
         {/* Product Grid */}
         <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-
           {products.map((product, index) => {
             const item =
-              typeof product === "string"
-                ? { title: product }
-                : product;
+              typeof product === "string" ? { title: product } : product;
 
             const image =
-              item.image || service.image || "/images/product-placeholder.jpg";
-
+              item.image ||
+              service.images?.main ||
+              service.image ||
+              service.hero?.image ||
+              "/images/product-placeholder.jpg";
             return (
-              <article
-                key={`${item.title}-${index}`}
-                className="group"
-              >
+              <article key={`${item.title}-${index}`} className="group">
                 {/* Product Image */}
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#EAE7E2]">
                   <Image
@@ -55,14 +52,13 @@ export default function ServiceProductGrid({ service }) {
               </article>
             );
           })}
-
         </div>
 
         {/* Bottom Note */}
         <div className="mt-16 flex flex-col gap-5 border-t border-[#24211F]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-lg text-xs leading-6 text-[#24211F]/50">
-            Looking for something specific? We offer customized solutions
-            based on your property, requirements and preferences.
+            Looking for something specific? We offer customized solutions based
+            on your property, requirements and preferences.
           </p>
 
           <a
@@ -72,7 +68,6 @@ export default function ServiceProductGrid({ service }) {
             Discuss Your Project ↗
           </a>
         </div>
-
       </div>
     </section>
   );

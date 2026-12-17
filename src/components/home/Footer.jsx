@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import {
   FiArrowUpRight,
   FiInstagram,
@@ -12,7 +11,7 @@ import {
   FiMapPin,
   FiPhone,
 } from "react-icons/fi";
-
+import Logo from "@/components/common/Logo";
 import { useSiteData } from "@/context/SiteDataContext";
 
 const SOCIAL_ICONS = {
@@ -22,25 +21,25 @@ const SOCIAL_ICONS = {
 };
 
 const DEFAULT_FOOTER = {
-  logo: "/logo-cream.png",
-  backgroundImage: "/images/hero-1.webp",
   brandDescription:
     "Smart Property Solutions for residential and commercial spaces. We bring protection, security, style and automation together under one roof.",
+
   tagline: ["Protect", "Secure", "Style", "Automate"],
+
   quickLinks: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
+
   contact: {
     location: "Canada",
     phone: "",
     email: "",
   },
+
   socialLinks: [],
-  copyright:
-    "Property Treat Canada. All rights reserved.",
-  showBackToTop: true,
+  enabled: true,
 };
 
 export default function Footer() {
@@ -60,6 +59,10 @@ export default function Footer() {
     },
   };
 
+  if (settings.enabled === false) {
+    return null;
+  }
+
   const serviceList = Array.isArray(services)
     ? services
         .filter(
@@ -72,71 +75,56 @@ export default function Footer() {
         .sort((a, b) => (a.order || 0) - (b.order || 0))
     : [];
 
-const quickLinks = Array.isArray(settings.quickLinks)
-  ? settings.quickLinks.filter(
-      (link) =>
-        link.enabled !== false &&
-        link.label &&
-        link.href
-    )
-  : [];
+  const quickLinks = Array.isArray(settings.quickLinks)
+    ? settings.quickLinks.filter(
+        (link) =>
+          link.enabled !== false &&
+          link.label &&
+          link.href
+      )
+    : [];
 
-const socialLinks = Array.isArray(settings.socialLinks)
-  ? settings.socialLinks.filter(
-      (link) =>
-        link.enabled !== false &&
-        link.url &&
-        link.platform
-    )
-  : [];
-if (settings.enabled === false) {
-  return null;
-}
+  const socialLinks = Array.isArray(settings.socialLinks)
+    ? settings.socialLinks.filter(
+        (link) =>
+          link.enabled !== false &&
+          link.url &&
+          link.platform
+      )
+    : [];
+
+  const tagline = Array.isArray(settings.tagline)
+    ? settings.tagline.filter(Boolean)
+    : [];
+
   return (
     <footer
-      className="relative isolate overflow-hidden text-[#F4F2ED]"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#991c13] via-[#75130c] to-[#a7271e] text-[#F4F2ED]"
       aria-label="Property Treat Footer"
     >
-      {/* Background */}
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url("${settings.backgroundImage || DEFAULT_FOOTER.backgroundImage}")`,
-        }}
-      />
-
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#991c13] via-[#75130c] to-[#a7271e]" />
-
+      {/* Decorative overlay */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#5B2723]/40 via-transparent to-[#5B2723]/40" />
 
-      <div className="relative z-10 mx-auto max-w-[1500px] px-5 pb-16 pt-20 sm:px-8 md:px-12 md:pb-20 md:pt-28">
-        <div className="grid gap-12 border-b border-white/15 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10 lg:py-16">
+      <div className="relative z-10 mx-auto max-w-[1500px] px-5 py-16 sm:px-8 md:px-12 md:py-24">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
 
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link
               href="/"
               aria-label="Property Treat home"
-              className="inline-block"
+              className="inline-flex items-center gap-2 text-xl font-bold tracking-tight text-white"
             >
-              <Image
-                src={settings.logo || DEFAULT_FOOTER.logo}
-                alt="Property Treat Canada"
-                width={220}
-                height={70}
-                priority
-                unoptimized
-                className="h-12 w-auto object-contain"
-              />
+              <Logo className="h-6 w-auto md:h-7" cream={true} />
             </Link>
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-white/70">
               {settings.brandDescription}
             </p>
 
-            {settings.tagline?.length > 0 && (
+            {tagline.length > 0 && (
               <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.2em] text-white/85">
-                {settings.tagline.map((item, index) => (
+                {tagline.map((item, index) => (
                   <span key={`${item}-${index}`}>
                     {index > 0 && (
                       <span className="text-[#ebb7b2]"> · </span>
@@ -185,6 +173,7 @@ if (settings.enabled === false) {
                     className="group inline-flex items-center gap-2 text-sm text-white/65 transition hover:text-white"
                   >
                     {link.label}
+
                     <FiArrowUpRight className="opacity-0 transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
                   </Link>
                 </li>
@@ -236,11 +225,16 @@ if (settings.enabled === false) {
             <div className="space-y-6">
               {settings.contact.location && (
                 <div className="flex gap-3">
-                  <FiMapPin className="mt-1 shrink-0 text-[#ebb7b2]" size={17} />
+                  <FiMapPin
+                    className="mt-1 shrink-0 text-[#ebb7b2]"
+                    size={17}
+                  />
+
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/50">
                       LOCATION
                     </p>
+
                     <p className="mt-2 text-sm text-white/80">
                       {settings.contact.location}
                     </p>
@@ -250,11 +244,16 @@ if (settings.enabled === false) {
 
               {settings.contact.phone && (
                 <div className="flex gap-3">
-                  <FiPhone className="mt-1 shrink-0 text-[#ebb7b2]" size={17} />
+                  <FiPhone
+                    className="mt-1 shrink-0 text-[#ebb7b2]"
+                    size={17}
+                  />
+
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/50">
                       CALL US
                     </p>
+
                     <a
                       href={`tel:${settings.contact.phone.replace(/[^\d+]/g, "")}`}
                       className="mt-2 block text-sm text-white/80 transition hover:text-white"
@@ -267,11 +266,16 @@ if (settings.enabled === false) {
 
               {settings.contact.email && (
                 <div className="flex gap-3">
-                  <FiMail className="mt-1 shrink-0 text-[#ebb7b2]" size={17} />
+                  <FiMail
+                    className="mt-1 shrink-0 text-[#ebb7b2]"
+                    size={17}
+                  />
+
                   <div>
                     <p className="text-[10px] uppercase tracking-wider text-white/50">
                       EMAIL
                     </p>
+
                     <a
                       href={`mailto:${settings.contact.email}`}
                       className="mt-2 block break-all text-sm text-white/80 transition hover:text-white"
@@ -283,28 +287,6 @@ if (settings.enabled === false) {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="flex flex-col items-center justify-between gap-5 pt-8 text-xs text-white/55 sm:flex-row">
-          <p>
-            © {new Date().getFullYear()} {settings.copyright}
-          </p>
-
-          {settings.showBackToTop !== false && (
-            <button
-              type="button"
-              className="transition hover:text-white"
-              onClick={() => {
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                });
-              }}
-            >
-              Back to top ↑
-            </button>
-          )}
         </div>
       </div>
     </footer>

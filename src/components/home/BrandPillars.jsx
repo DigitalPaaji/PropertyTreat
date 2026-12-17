@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "../../lib/gsap";
 import { useSiteData } from "@/context/SiteDataContext";
-
+import { useMemo } from "react";
 import {
   FiLayers,
   FiLock,
@@ -63,7 +63,7 @@ const themes = {
   },
 };
 
-export default function BrandPillars() {
+export default function BrandPillars({ settings = {} }) {
   const section = useRef(null);
   const track = useRef(null);
   const bar = useRef(null);
@@ -77,7 +77,10 @@ export default function BrandPillars() {
     pillarsError,
   } = useSiteData();
 
-  const pillarList = Array.isArray(pillars) ? pillars : [];
+const pillarList = useMemo(
+  () => (Array.isArray(pillars) ? pillars : []),
+  [pillars]
+);
 
   // Automatic image slideshow
   useEffect(() => {
@@ -201,6 +204,9 @@ export default function BrandPillars() {
             : "flex-col"
         }`}
       >
+
+
+        
         {pillarList.map((p, index) => {
           const t = themes[p.id] || themes.protect;
 

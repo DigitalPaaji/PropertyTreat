@@ -193,7 +193,7 @@ export default function Navbar() {
             aria-label="Property Treat Canada home"
             onClick={closeMobileMenu}
           >
-            <Logo className="h-6 w-auto md:h-7" />
+            <Logo className="h-6 w-auto md:h-7" cream={false} />
           </Link>
 
           {/* Desktop Navigation */}
@@ -325,14 +325,14 @@ export default function Navbar() {
                   </p>
                 </div>
 
-                <Link
+                {/* <Link
                   href="/services"
                   onClick={closeDesktopMenu}
                   className="flex shrink-0 items-center gap-1 text-xs font-semibold text-brand transition hover:text-brand-deep"
                 >
                   View All Services
                   <FiArrowUpRight />
-                </Link>
+                </Link> */}
               </div>
 
               <div className="grid grid-cols-3 gap-x-4 gap-y-2">
@@ -400,14 +400,14 @@ export default function Navbar() {
                                     {renderServiceLinks(true)}
                                   </div>
 
-                                  <Link
+                                  {/* <Link
                                     href="/services"
                                     onClick={closeMobileMenu}
                                     className="mt-2 flex items-center justify-between rounded-lg bg-white px-3 py-3 text-[12px] font-semibold text-brand"
                                   >
                                     View All Services
                                     <FiArrowUpRight />
-                                  </Link>
+                                  </Link> */}
                                 </div>
                               </motion.div>
                             )}

@@ -43,9 +43,26 @@ const getImageUrl = (image) => {
   return `${API_ORIGIN}/${value.replace(/^\/+/, "")}`;
 };
 
-export default function ServicesShowcase() {
+export default function ServicesShowcase({ settings = {} }) {
   const swiperRef = useRef(null);
   const resumeTimer = useRef(null);
+
+const DEFAULT_CONTENT = {
+  eyebrow: "PROPERTY TREAT CANADA",
+  heading: "Everything your property needs.",
+  highlight: "All under one roof.",
+  description:
+    "From smart security and glass protection to custom interiors and intelligent automation, discover solutions designed around your property.",
+  label: "Our Solutions",
+  exploreText: "Explore All",
+  exploreLink: "/services",
+  bottomText: "Discover all our property solutions",
+};
+
+const content = {
+  ...DEFAULT_CONTENT,
+  ...settings,
+};
 
   const {
     services,
@@ -83,33 +100,31 @@ export default function ServicesShowcase() {
       id="services"
       className="relative overflow-hidden bg-[#F9F8F6] py-20 md:py-28"
     >
-      <div className="mx-4 overflow-hidden md:mx-12 lg:mx-24 xl:mx-40 2xl:mx-52">
+      <div className="mx-4 overflow-hidden md:mx-12 lg:mx-24 xl:mx-40">
 
         <div className="mb-9 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-4xl">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A92D27]">
-              PROPERTY TREAT CANADA
+              {content.eyebrow}
             </p>
 
             <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#24211F]">
-              Everything your property needs.
+              {content.heading}
               <span className="text-[#A92D27]">
-                {" "}All under one roof.
+                {" "}{content.highlight}
               </span>
             </h2>
 
             <p className="mt-3 max-w-2xl text-[12px] leading-6 text-[#77716C] md:text-[13px]">
-              From smart security and glass protection to custom interiors
-              and intelligent automation, discover solutions designed
-              around your property.
+              {content.description}
             </p>
           </div>
 
           <Link
-            href="/services"
+            href={content.exploreLink}
             className="group flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#A92D27] py-2 pl-5 pr-2 text-[11px] font-semibold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-[#211D1B]"
           >
-            Explore All
+            {content.exploreText}
 
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#A92D27] transition-transform duration-300 group-hover:rotate-45">
               <FiArrowUpRight size={17} />
@@ -119,7 +134,7 @@ export default function ServicesShowcase() {
 
         <div className="mb-3 flex items-center justify-between">
           <span className="text-[10px] font-medium text-[#36312D]">
-            Our Solutions
+  {content.label}
           </span>
 
           <span className="text-[10px] text-[#96908A]">
@@ -311,7 +326,7 @@ export default function ServicesShowcase() {
 
             <div className="mt-8 flex items-center justify-between border-t border-[#E5E0DA] pt-5">
               <p className="text-[10px] tracking-wide text-[#827B74]">
-                Discover all our property solutions
+                 {content.bottomText}
               </p>
 
               <div className="flex items-center gap-2">

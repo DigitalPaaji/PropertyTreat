@@ -1,8 +1,14 @@
 
+
+
+
+
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { api } from "@/lib/api";
 import {
   FiArrowUpRight,
   FiShield,
@@ -39,252 +45,395 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
   );
 };
 
-const services = [
-  {
-    number: "01",
-    title: "Smart Security & Access",
-    description:
-      "Connected security solutions that help make residential and commercial spaces more secure and convenient.",
-    icon: FiShield,
-    image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "CCTV & video doorbells",
-      "Smart and fingerprint locks",
-      "Motion sensors & alarm systems",
-      "Smart garage access",
-    ],
-    slug: "smart-security-access",
-  },
-  {
-    number: "02",
-    title: "Window Films & Glass Protection",
-    description:
-      "Improve privacy, comfort and glass protection with functional and decorative window film solutions.",
-    icon: FiLayers,
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Privacy & frosted films",
-      "Security & safety films",
-      "Solar and UV protection",
-      "Office & storefront films",
-    ],
-    slug: "window-films-glass-protection",
-  },
-  {
-    number: "03",
-    title: "Surface Protection / PPF",
-    description:
-      "Help preserve frequently used surfaces with protective films designed for everyday residential and commercial spaces.",
-    icon: FiShield,
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Countertop protection",
-      "Kitchen & appliance PPF",
-      "Furniture and desk protection",
-      "Reception & commercial surfaces",
-    ],
-    slug: "surface-protection-ppf",
-  },
-  {
-    number: "04",
-    title: "Wraps & Surface Customization",
-    description:
-      "Refresh interiors and everyday surfaces with customized wraps, finishes and feature applications.",
-    icon: FiPenTool,
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Kitchen cabinet & countertop wraps",
-      "Appliance and furniture wraps",
-      "Door and wall wraps",
-      "Commercial interior customization",
-    ],
-    slug: "wraps-surface-customization",
-  },
-  {
-    number: "05",
-    title: "Signs, Stickers & Decals",
-    description:
-      "Make spaces easier to recognize and navigate with custom signage, graphics and visual branding.",
-    icon: FiTag,
-    image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Business & storefront signs",
-      "Window and wall graphics",
-      "Custom stickers and lettering",
-      "Directional and safety signage",
-    ],
-    slug: "signs-stickers-decals",
-  },
-  {
-    number: "06",
-    title: "Blinds & Window Coverings",
-    description:
-      "Bring privacy, light control and convenience to your windows with practical and motorized covering options.",
-    icon: FiSliders,
-    image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Roller and zebra blinds",
-      "Blackout and privacy blinds",
-      "Motorized and smart blinds",
-      "Office window coverings",
-    ],
-    slug: "blinds-window-coverings",
-  },
-  {
-    number: "07",
-    title: "Smart Lighting",
-    description:
-      "Create comfortable and functional environments through ambient, accent and connected lighting solutions.",
-    icon: FiSun,
-    image:
-      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "LED and accent lighting",
-      "Under-cabinet lighting",
-      "Smart switches and dimmers",
-      "Motion-activated lighting",
-    ],
-    slug: "smart-lighting",
-  },
-  {
-    number: "08",
-    title: "Audio & Entertainment",
-    description:
-      "Bring entertainment and sound into your space with thoughtfully configured audio and TV installations.",
-    icon: FiVolume2,
-    image:
-      "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Ceiling and wall speakers",
-      "Multi-room audio",
-      "TV mounting and setup",
-      "Cable concealment and wiring",
-    ],
-    slug: "audio-entertainment",
-  },
-  {
-    number: "09",
-    title: "Smart Home & Connectivity",
-    description:
-      "Connect devices and improve everyday convenience with integrated smart-home and networking solutions.",
-    icon: FiWifi,
-    image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Mesh Wi-Fi and network setup",
-      "Smart thermostat integration",
-      "Connected home devices",
-      "Device app configuration",
-    ],
-    slug: "smart-home-connectivity",
-  },
-  {
-    number: "10",
-    title: "Property Care",
-    description:
-      "Maintain clean, presentable glass surfaces with residential and commercial window-care services.",
-    icon: FiDroplet,
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Residential window cleaning",
-      "Commercial glass cleaning",
-      "Storefront glass cleaning",
-      "Film-safe glass maintenance",
-    ],
-    slug: "property-care",
-  },
-  {
-    number: "11",
-    title: "Commercial Property Solutions",
-    description:
-      "Bring multiple property needs together for offices, retail spaces, storefronts and other commercial environments.",
-    icon: FiBriefcase,
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
-    items: [
-      "Storefront and office branding",
-      "Commercial security and access",
-      "Privacy films and signage",
-      "Lighting, audio and surface solutions",
-    ],
-    slug: "commercial-property-solutions",
-  },
-];
+// const services = [
+//   {
+//     number: "01",
+//     title: "Smart Security & Access",
+//     description:
+//       "Connected security solutions that help make residential and commercial spaces more secure and convenient.",
+//     icon: FiShield,
+//     image:
+//       "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "CCTV & video doorbells",
+//       "Smart and fingerprint locks",
+//       "Motion sensors & alarm systems",
+//       "Smart garage access",
+//     ],
+//     slug: "smart-security-access",
+//   },
+//   {
+//     number: "02",
+//     title: "Window Films & Glass Protection",
+//     description:
+//       "Improve privacy, comfort and glass protection with functional and decorative window film solutions.",
+//     icon: FiLayers,
+//     image:
+//       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Privacy & frosted films",
+//       "Security & safety films",
+//       "Solar and UV protection",
+//       "Office & storefront films",
+//     ],
+//     slug: "window-films-glass-protection",
+//   },
+//   {
+//     number: "03",
+//     title: "Surface Protection / PPF",
+//     description:
+//       "Help preserve frequently used surfaces with protective films designed for everyday residential and commercial spaces.",
+//     icon: FiShield,
+//     image:
+//       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Countertop protection",
+//       "Kitchen & appliance PPF",
+//       "Furniture and desk protection",
+//       "Reception & commercial surfaces",
+//     ],
+//     slug: "surface-protection-ppf",
+//   },
+//   {
+//     number: "04",
+//     title: "Wraps & Surface Customization",
+//     description:
+//       "Refresh interiors and everyday surfaces with customized wraps, finishes and feature applications.",
+//     icon: FiPenTool,
+//     image:
+//       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Kitchen cabinet & countertop wraps",
+//       "Appliance and furniture wraps",
+//       "Door and wall wraps",
+//       "Commercial interior customization",
+//     ],
+//     slug: "wraps-surface-customization",
+//   },
+//   {
+//     number: "05",
+//     title: "Signs, Stickers & Decals",
+//     description:
+//       "Make spaces easier to recognize and navigate with custom signage, graphics and visual branding.",
+//     icon: FiTag,
+//     image:
+//       "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Business & storefront signs",
+//       "Window and wall graphics",
+//       "Custom stickers and lettering",
+//       "Directional and safety signage",
+//     ],
+//     slug: "signs-stickers-decals",
+//   },
+//   {
+//     number: "06",
+//     title: "Blinds & Window Coverings",
+//     description:
+//       "Bring privacy, light control and convenience to your windows with practical and motorized covering options.",
+//     icon: FiSliders,
+//     image:
+//       "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Roller and zebra blinds",
+//       "Blackout and privacy blinds",
+//       "Motorized and smart blinds",
+//       "Office window coverings",
+//     ],
+//     slug: "blinds-window-coverings",
+//   },
+//   {
+//     number: "07",
+//     title: "Smart Lighting",
+//     description:
+//       "Create comfortable and functional environments through ambient, accent and connected lighting solutions.",
+//     icon: FiSun,
+//     image:
+//       "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "LED and accent lighting",
+//       "Under-cabinet lighting",
+//       "Smart switches and dimmers",
+//       "Motion-activated lighting",
+//     ],
+//     slug: "smart-lighting",
+//   },
+//   {
+//     number: "08",
+//     title: "Audio & Entertainment",
+//     description:
+//       "Bring entertainment and sound into your space with thoughtfully configured audio and TV installations.",
+//     icon: FiVolume2,
+//     image:
+//       "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Ceiling and wall speakers",
+//       "Multi-room audio",
+//       "TV mounting and setup",
+//       "Cable concealment and wiring",
+//     ],
+//     slug: "audio-entertainment",
+//   },
+//   {
+//     number: "09",
+//     title: "Smart Home & Connectivity",
+//     description:
+//       "Connect devices and improve everyday convenience with integrated smart-home and networking solutions.",
+//     icon: FiWifi,
+//     image:
+//       "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Mesh Wi-Fi and network setup",
+//       "Smart thermostat integration",
+//       "Connected home devices",
+//       "Device app configuration",
+//     ],
+//     slug: "smart-home-connectivity",
+//   },
+//   {
+//     number: "10",
+//     title: "Property Care",
+//     description:
+//       "Maintain clean, presentable glass surfaces with residential and commercial window-care services.",
+//     icon: FiDroplet,
+//     image:
+//       "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Residential window cleaning",
+//       "Commercial glass cleaning",
+//       "Storefront glass cleaning",
+//       "Film-safe glass maintenance",
+//     ],
+//     slug: "property-care",
+//   },
+//   {
+//     number: "11",
+//     title: "Commercial Property Solutions",
+//     description:
+//       "Bring multiple property needs together for offices, retail spaces, storefronts and other commercial environments.",
+//     icon: FiBriefcase,
+//     image:
+//       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+//     items: [
+//       "Storefront and office branding",
+//       "Commercial security and access",
+//       "Privacy films and signage",
+//       "Lighting, audio and surface solutions",
+//     ],
+//     slug: "commercial-property-solutions",
+//   },
+// ];
 
-const values = [
-  {
-    number: "01",
-    title: "Multiple Specialties",
-    description:
-      "Security, automation, films, wraps, lighting, signage and property care brought together under one service destination.",
-  },
-  {
-    number: "02",
-    title: "Residential & Commercial",
-    description:
-      "Solutions for homes, offices, retail stores, storefronts and other property environments.",
-  },
-  {
-    number: "03",
-    title: "Practical Solutions",
-    description:
-      "A focus on understanding how a space is used and identifying solutions that suit its needs.",
-  },
-  {
-    number: "04",
-    title: "One Coordinated Experience",
-    description:
-      "Explore different property requirements through one point of contact instead of starting your search from scratch each time.",
-  },
-];
+// const values = [
+//   {
+//     number: "01",
+//     title: "Multiple Specialties",
+//     description:
+//       "Security, automation, films, wraps, lighting, signage and property care brought together under one service destination.",
+//   },
+//   {
+//     number: "02",
+//     title: "Residential & Commercial",
+//     description:
+//       "Solutions for homes, offices, retail stores, storefronts and other property environments.",
+//   },
+//   {
+//     number: "03",
+//     title: "Practical Solutions",
+//     description:
+//       "A focus on understanding how a space is used and identifying solutions that suit its needs.",
+//   },
+//   {
+//     number: "04",
+//     title: "One Coordinated Experience",
+//     description:
+//       "Explore different property requirements through one point of contact instead of starting your search from scratch each time.",
+//   },
+// ];
 
-const pillars = [
-  {
-    title: "Protect",
-    subtitle: "Preserve what matters.",
-    description:
-      "Surface protection, window films, glass safety and property-care solutions help protect the spaces and surfaces you value.",
-    icon: FiShield,
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    title: "Secure",
-    subtitle: "Make spaces smarter.",
-    description:
-      "From CCTV and smart locks to connected access and home technology, bring more convenience and control to your property.",
-    icon: FiHome,
-    image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    title: "Style",
-    subtitle: "Make it your space.",
-    description:
-      "Refresh interiors and create visual identity with wraps, blinds, lighting, window films, graphics and custom signage.",
-    icon: FiPenTool,
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
-  },
-  {
-    title: "Automate",
-    subtitle: "Connect everyday living.",
-    description:
-      "Bring devices, lighting, audio, networking and smart-home features together for a more connected environment.",
-    icon: FiWifi,
-    image:
-      "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
-  },
-];
+// const pillars = [
+//   {
+//     title: "Protect",
+//     subtitle: "Preserve what matters.",
+//     description:
+//       "Surface protection, window films, glass safety and property-care solutions help protect the spaces and surfaces you value.",
+//     icon: FiShield,
+//     image:
+//       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85",
+//   },
+//   {
+//     title: "Secure",
+//     subtitle: "Make spaces smarter.",
+//     description:
+//       "From CCTV and smart locks to connected access and home technology, bring more convenience and control to your property.",
+//     icon: FiHome,
+//     image:
+//       "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
+//   },
+//   {
+//     title: "Style",
+//     subtitle: "Make it your space.",
+//     description:
+//       "Refresh interiors and create visual identity with wraps, blinds, lighting, window films, graphics and custom signage.",
+//     icon: FiPenTool,
+//     image:
+//       "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85",
+//   },
+//   {
+//     title: "Automate",
+//     subtitle: "Connect everyday living.",
+//     description:
+//       "Bring devices, lighting, audio, networking and smart-home features together for a more connected environment.",
+//     icon: FiWifi,
+//     image:
+//       "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1000&q=85",
+//   },
+// ];
+
+
+const ICON_MAP = {
+  shield: FiShield,
+  layers: FiLayers,
+  pentool: FiPenTool,
+  tag: FiTag,
+  sliders: FiSliders,
+  sun: FiSun,
+  volume: FiVolume2,
+  wifi: FiWifi,
+  droplet: FiDroplet,
+  briefcase: FiBriefcase,
+  home: FiHome,
+  check: FiCheck,
+  move: FiMove,
+};
+
+const getIcon = (name) => {
+  if (!name) return FiCheck;
+
+  const normalized = String(name)
+    .toLowerCase()
+    .replace(/^fi/, "")
+    .replace(/[^a-z]/g, "");
+
+  return ICON_MAP[normalized] || FiCheck;
+};
+
+const getArray = (response, key) => {
+  if (Array.isArray(response)) return response;
+  if (Array.isArray(response?.data)) return response.data;
+  if (Array.isArray(response?.data?.[key])) {
+    return response.data[key];
+  }
+  if (Array.isArray(response?.[key])) return response[key];
+
+  return [];
+};
+
+const getAboutData = (response) =>
+  response?.data?.about ||
+  response?.data ||
+  response?.about ||
+  response;
+
+const sortEnabled = (items = []) =>
+  [...items]
+    .filter((item) => item && item.enabled !== false)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+
+
+    const getImage = (path) => {
+  if (!path) return "";
+
+  if (/^https?:\/\//i.test(path)) return path;
+
+  const base = (
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api"
+  ).replace(/\/api\/?$/, "");
+
+  return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
+};
 
 export default function AboutPage() {
+  const [services, setServices] = useState([]);
+  const [pillars, setPillars] = useState([]);
+  const [about, setAbout] = useState(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchAboutContent = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const [aboutResponse, servicesResponse, pillarsResponse] =
+          await Promise.all([
+            api.getAbout(),
+            api.getServices(),
+            api.getPillars(),
+          ]);
+
+        if (!isMounted) return;
+
+        const aboutData = getAboutData(aboutResponse);
+
+        setAbout(aboutData || {});
+
+        setServices(
+          sortEnabled(getArray(servicesResponse, "services"))
+        );
+
+        setPillars(
+          sortEnabled(getArray(pillarsResponse, "pillars"))
+        );
+      } catch (err) {
+        console.error("About page API error:", err);
+
+        if (isMounted) {
+          setError(err.message || "Failed to load page content.");
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+
+    fetchAboutContent();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Keep the existing page visible while data loads.
+  if (loading) {
+    return (
+      <main className="flex min-h-[70vh] items-center justify-center bg-white">
+        <div className="text-center">
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[#EAE7E2] border-t-[#C6382B]" />
+          <p className="text-xs uppercase tracking-[0.15em] text-[#77716C]">
+            Loading Property Treat...
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  if (about?.enabled === false) {
+    return (
+      <main className="flex min-h-[70vh] items-center justify-center bg-white">
+        <p className="text-sm text-[#77716C]">
+          About page is currently unavailable.
+        </p>
+      </main>
+    );
+  }
+
+  const values = sortEnabled(about?.values || []);
+
   return (
     <main className="overflow-hidden bg-white text-[#1D1C1A]">
 
@@ -320,13 +469,13 @@ export default function AboutPage() {
                   solutions for residential and commercial spaces.
                 </p>
 
-                <Link
+                {/* <Link
                   href="/services"
                   className="group mt-6 inline-flex items-center gap-4 border-b border-[#C6382B]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C6382B]"
                 >
                   Explore Our Services
                   <FiArrowUpRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                </Link>
+                </Link> */}
               </div>
             </Reveal>
 
@@ -444,52 +593,64 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {pillars.map((item, index) => {
-              const Icon = item.icon;
+<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  {pillars.map((item, index) => {
+    const Icon = getIcon(item.id || item.icon);
 
-              return (
-                <Reveal key={item.title} delay={index * 0.08}>
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    transition={{ duration: 0.3 }}
-                    className="group relative min-h-[370px] overflow-hidden bg-[#292725]"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="absolute inset-0 h-full w-full object-cover opacity-35 transition-all duration-700 group-hover:scale-105 group-hover:opacity-50"
-                    />
+    // Get the first available pillar image
+    const firstImage = Array.isArray(item.images)
+      ? item.images.find(Boolean)
+      : item.image || "";
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/10" />
+    return (
+      <Reveal
+        key={item._id || item.id || index}
+        delay={index * 0.08}
+      >
+        <motion.div
+          whileHover={{ y: -6 }}
+          transition={{ duration: 0.3 }}
+          className="group relative min-h-[370px] overflow-hidden bg-[#292725]"
+        >
+          {firstImage && (
+            <img
+              src={getImage(firstImage)}
+              alt={`${item.name || "Property"} solutions`}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
 
-                    <div className="relative flex min-h-[370px] flex-col justify-between p-6">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-semibold tracking-[0.15em] text-white/55">
-                          0{index + 1}
-                        </span>
-                        <Icon className="text-xl text-[#F08A7D]" />
-                      </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
 
-                      <div>
-                        <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F08A7D]">
-                          {item.subtitle}
-                        </p>
+          <div className="relative flex min-h-[370px] flex-col justify-between p-6">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-semibold tracking-[0.15em] text-white/55">
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-                        <h3 className="text-3xl font-medium tracking-[-0.04em]">
-                          {item.title}
-                        </h3>
+              <Icon className="text-xl text-[#F08A7D]" />
+            </div>
 
-                        <p className="mt-4 text-[11px] leading-6 text-white/65">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                </Reveal>
-              );
-            })}
+            <div>
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F08A7D]">
+                {item.id}
+              </p>
+
+              <h3 className="text-3xl font-medium tracking-[-0.04em]">
+                {item.name}
+              </h3>
+
+              <p className="mt-4 text-[11px] leading-6 text-white/65">
+                {item.text}
+              </p>
+            </div>
           </div>
+        </motion.div>
+      </Reveal>
+    );
+  })}
+</div>
 
         </div>
       </section>
@@ -516,77 +677,96 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <Link
+              {/* <Link
                 href="/services"
                 className="group inline-flex w-fit items-center gap-3 border-b border-[#C6382B]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#C6382B]"
               >
                 View All Services
                 <FiArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
+              </Link> */}
             </div>
           </Reveal>
 
           <div className="grid gap-x-7 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service, index) => {
-              const Icon = service.icon;
+   {services.map((service, index) => {
+  const Icon = getIcon(service.icon);
 
-              return (
-                <Reveal key={service.number} delay={(index % 3) * 0.06}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group block h-full"
-                  >
-                    <div className="relative h-[220px] overflow-hidden bg-[#F1EFEB]">
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+  const serviceItems = Array.isArray(service.items)
+    ? service.items
+    : Array.isArray(service.products)
+      ? service.products.map((item) =>
+          typeof item === "string" ? item : item.title
+        )
+      : [];
 
-                      <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
+  return (
+    <Reveal
+      key={service._id || service.slug || index}
+      delay={(index % 3) * 0.06}
+    >
+      <Link
+        href={`/services/${service.slug}`}
+        className="group block h-full"
+      >
+        <div className="relative h-[220px] overflow-hidden bg-[#F1EFEB]">
+          {service.image ? (
+            <img
+              src={getImage(service.image)}
+              alt={service.title}
+              className="h-full w-full object-cover object-center"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center">
+              <Icon className="text-4xl text-[#C6382B]" />
+            </div>
+          )}
 
-                      <span className="absolute left-5 top-5 text-[10px] font-semibold tracking-[0.15em] text-white">
-                        {service.number}
-                      </span>
+          <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20" />
 
-                      <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center bg-white text-[#C6382B] transition-colors group-hover:bg-[#C6382B] group-hover:text-white">
-                        <Icon className="text-lg" />
-                      </span>
-                    </div>
+          {/* <span className="absolute left-5 top-5 text-[10px] font-semibold tracking-[0.15em] text-white">
+            {String(index + 1).padStart(2, "0")}
+          </span> */}
 
-                    <div className="border-b border-[#EAE7E2] py-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-xl font-medium tracking-[-0.03em] transition-colors group-hover:text-[#C6382B]">
-                          {service.title}
-                        </h3>
+          {/* <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center bg-white text-[#C6382B] transition-colors group-hover:bg-[#C6382B] group-hover:text-white">
+            <Icon className="text-lg" />
+          </span> */}
+        </div>
 
-                        <FiArrowUpRight className="mt-1 shrink-0 text-lg text-[#C6382B] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                      </div>
+        <div className="border-b border-[#EAE7E2] py-6">
+          <div className="flex items-start justify-between gap-4">
+            <h3 className="text-xl font-medium tracking-[-0.03em] transition-colors group-hover:text-[#C6382B]">
+              {service.title}
+            </h3>
 
-                      <p className="mt-3 text-[12px] leading-6 text-[#77716C]">
-                        {service.description}
-                      </p>
+            <FiArrowUpRight className="mt-1 shrink-0 text-lg text-[#C6382B] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+          </div>
 
-                      <ul className="mt-5 space-y-2">
-                        {service.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-[11px] text-[#5F5B56]"
-                          >
-                            <FiCheck className="mt-0.5 shrink-0 text-[#C6382B]" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+          <p className="mt-3 text-[12px] leading-6 text-[#77716C]">
+            {service.description}
+          </p>
 
-                      <p className="mt-6 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#C6382B]">
-                        Explore Service
-                      </p>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
+          {serviceItems.length > 0 && (
+            <ul className="mt-5 space-y-2">
+              {serviceItems.map((item, itemIndex) => (
+                <li
+                  key={itemIndex}
+                  className="flex items-start gap-2 text-[11px] text-[#5F5B56]"
+                >
+                  <FiCheck className="mt-0.5 shrink-0 text-[#C6382B]" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <p className="mt-6 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#C6382B]">
+            Explore Service
+          </p>
+        </div>
+      </Link>
+    </Reveal>
+  );
+})}
           </div>
 
         </div>
@@ -636,7 +816,7 @@ export default function AboutPage() {
                   </p>
 
                   <Link
-                    href="/services"
+                    href="/residential"
                     className="mt-6 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.15em]"
                   >
                     Explore Solutions
@@ -672,7 +852,7 @@ export default function AboutPage() {
                   </p>
 
                   <Link
-                    href="/services/commercial-property-solutions"
+                    href="/commercial"
                     className="mt-6 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.15em]"
                   >
                     Explore Solutions
@@ -718,25 +898,28 @@ export default function AboutPage() {
           </Reveal>
 
           <div className="space-y-0">
-            {values.map((item, index) => (
-              <Reveal key={item.number} delay={index * 0.08}>
-                <div className="grid gap-4 border-b border-[#EAE7E2] py-7 sm:grid-cols-[60px_1fr]">
-                  <span className="text-[11px] font-semibold tracking-[0.15em] text-[#C6382B]">
-                    {item.number}
-                  </span>
+{values.map((item, index) => (
+  <Reveal
+    key={item._id || item.number || index}
+    delay={index * 0.08}
+  >
+    <div className="grid gap-4 border-b border-[#EAE7E2] py-7 sm:grid-cols-[60px_1fr]">
+      <span className="text-[11px] font-semibold tracking-[0.15em] text-[#C6382B]">
+        {String(index + 1).padStart(2, "0")}
+      </span>
 
-                  <div>
-                    <h3 className="text-xl font-medium tracking-[-0.03em]">
-                      {item.title}
-                    </h3>
+      <div>
+        <h3 className="text-xl font-medium tracking-[-0.03em]">
+          {item.title}
+        </h3>
 
-                    <p className="mt-3 max-w-xl text-[12px] leading-6 text-[#77716C]">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
+        <p className="mt-3 max-w-xl text-[12px] leading-6 text-[#77716C]">
+          {item.description}
+        </p>
+      </div>
+    </div>
+  </Reveal>
+))}
           </div>
 
         </div>
@@ -777,13 +960,13 @@ export default function AboutPage() {
                     <FiArrowUpRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </Link>
 
-                  <Link
+                  {/* <Link
                     href="/services"
                     className="inline-flex items-center gap-3 border border-white/25 px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white"
                   >
                     Explore Services
                     <FiMove />
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
 

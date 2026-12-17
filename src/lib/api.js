@@ -27,19 +27,71 @@ async function apiRequest(endpoint, options = {}) {
 
 export const api = {
   // Services
-  getServices: () => apiRequest("/services"),
+  // getServices: () => apiRequest("/services"),
+
+getServices: (filters = {}) => {
+  const params = new URLSearchParams();
+
+  if (filters.residential !== undefined) {
+    params.set("residential", String(filters.residential));
+  }
+
+  if (filters.commercial !== undefined) {
+    params.set("commercial", String(filters.commercial));
+  }
+ 
+  const query = params.toString();
+
+  return apiRequest(`/services${query ? `?${query}` : ""}`);
+},
+
+getResidentialServices: () =>
+  apiRequest("/services?residential=true"),
+
+getCommercialServices: () =>
+  apiRequest("/services?commercial=true"),
+
   getService: (slug) =>
     apiRequest(`/services/${encodeURIComponent(slug)}`),
 
   // Pillars
   getPillars: () => apiRequest("/pillars"),
+// Contact page
+getContact: () => apiRequest("/contact"),
 
+submitEnquiry: (data) =>
+  apiRequest("/contact/enquiries", {
+    method: "POST",
+    body: JSON.stringify(data),
+  }),
+  // About page
+getAbout: () => apiRequest("/about"),
+
+getAdminAbout: () => apiRequest("/about/admin"),
+
+updateAbout: (data) =>
+  apiRequest("/about/admin", {
+    method: "PUT",
+    body: JSON.stringify(data),
+  }),
+
+  
   // Footer settings
   getFooter: () => apiRequest("/footer"),
 
   // Other website data
   getTestimonials: () => apiRequest("/testimonials"),
   getSiteSettings: () => apiRequest("/site-settings"),
+
+  // Homepage settings
+  getHomepage: () => apiRequest("/homepage"),
+  getAdminHomepage: () => apiRequest("/homepage/admin"),
+  updateHomepage: (data) =>
+    apiRequest("/homepage/admin", {
+      method: "PUT",
+      body: JSON.stringify(data),
+    }),
+
 };
 
 export default API_URL;

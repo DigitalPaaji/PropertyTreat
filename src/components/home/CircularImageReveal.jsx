@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { IMAGES } from "@/lib/constants";
+// import { IMAGES } from "@/lib/constants";
 import Photo from "@/components/common/Photo";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,8 +13,27 @@ gsap.registerPlugin(ScrollTrigger);
  * interpolated from a centred circle to the full viewport, so there is no layout
  * change, no overflow and no layout jump. Start values are recomputed on refresh.
  */
-export default function CircularImageReveal() {
+export default function CircularImageReveal({ settings = {} }) {
   const root = useRef(null);
+
+
+const DEFAULT_REVEAL = {
+  image: "/images/hero-1.jpg",
+  headingLines: [
+    "Every Detail.",
+    "Every Space.",
+    "Every Possibility.",
+  ],
+  description:
+    "From intelligent security to refined interiors and customized property solutions, we help make every space more functional, protected and visually appealing.",
+};
+
+const data = {
+  ...DEFAULT_REVEAL,
+  ...settings,
+};
+
+const imageUrl = data.image || DEFAULT_REVEAL.image;
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -47,16 +66,19 @@ export default function CircularImageReveal() {
   return (
     <section ref={root} className="relative h-screen overflow-hidden bg-paper" aria-label="Spaces that work smarter">
       <div className="cr-frame absolute inset-0 overflow-hidden" style={{ clipPath: "inset(0px round 0px)" }}>
-        <Photo src={IMAGES.circle} className="cr-img absolute inset-0" aria-hidden="true" />
+        <Photo src={imageUrl} className="cr-img absolute inset-0" aria-hidden="true" />
         <div className="cr-shade absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-end p-6 text-white md:p-16">
           <h2 className="max-w-4xl text-[clamp(2.2rem,6vw,5.5rem)] font-extrabold leading-[1] tracking-tight">
-            {["Every Detail.", "Every Space.", "Every Possibility."].map((l) => (
-              <span key={l} className="block overflow-hidden pb-[0.08em]"><span className="cr-line block">{l}</span></span>
-            ))}
+            {data.headingLines.map((line, index) => (
+  <span key={`${line}-${index}`} className="block overflow-hidden pb-[0.08em]">
+    <span className="cr-line block">{line}</span>
+  </span>
+))}
           </h2>
           <p className="cr-copy mt-6 max-w-md text-sm leading-relaxed text-white/85 md:text-base">
-            From intelligent security to refined interiors and customized property solutions, we help make every space more functional, protected and visually appealing.
+          {data.description}
+            {/* From intelligent security to refined interiors and customized property solutions, we help make every space more functional, protected and visually appealing. */}
           </p>
         </div>
       </div>

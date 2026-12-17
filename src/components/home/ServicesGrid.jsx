@@ -58,7 +58,7 @@ export default function ServicesGrid() {
             One partner. Every detail considered.
           </p>
 
-          <Link
+          {/* <Link
             href="/services"
             className="group inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.18em] text-brand"
           >
@@ -67,7 +67,7 @@ export default function ServicesGrid() {
               size={18}
               className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
             />
-          </Link>
+          </Link> */}
         </div>
 
       </div>
