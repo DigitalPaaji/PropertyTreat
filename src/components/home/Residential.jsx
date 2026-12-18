@@ -28,7 +28,7 @@ const DEFAULT_PANELS = [
 // Static section heading content
 const SECTION_CONTENT = {
   eyebrow: "RESIDENTIAL & COMMERCIAL",
-  heading: "Spaces made smarter.",
+  heading: "Smart Property Solutions.",
   video: "/reel.mp4",
   videoPoster: "/images/hero-1.jpg",
   description:
