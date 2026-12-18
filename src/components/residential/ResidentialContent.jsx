@@ -314,7 +314,7 @@ function ResidentialHero() {
               Home
             </Link>
             <span>/</span>
-            <Link href="/services" className="transition hover:text-brand">
+            <Link href="/residential" className="transition hover:text-brand">
               Services
             </Link>
             <span>/</span>

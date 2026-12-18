@@ -398,9 +398,9 @@ function CommercialHero() {
               Home
             </Link>
             <span>/</span>
-            <Link href="/services" className="transition hover:text-brand">
+            <div className="transition hover:text-brand">
               Services
-            </Link>
+            </div>
             <span>/</span>
             <span className="text-brand">Commercial</span>
           </div>

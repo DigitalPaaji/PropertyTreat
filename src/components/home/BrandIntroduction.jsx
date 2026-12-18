@@ -55,7 +55,7 @@ const DEFAULT_CONTENT = {
     "From smart security and glass protection to custom interiors and intelligent automation, discover solutions designed around your property.",
   label: "Our Solutions",
   exploreText: "Explore All",
-  exploreLink: "/services",
+  exploreLink: "/",
   bottomText: "Discover all our property solutions",
 };
 
@@ -120,7 +120,7 @@ const content = {
             </p>
           </div>
 
-          <Link
+          {/* <Link
             href={content.exploreLink}
             className="group flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#A92D27] py-2 pl-5 pr-2 text-[11px] font-semibold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-[#211D1B]"
           >
@@ -129,7 +129,7 @@ const content = {
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#A92D27] transition-transform duration-300 group-hover:rotate-45">
               <FiArrowUpRight size={17} />
             </span>
-          </Link>
+          </Link> */}
         </div>
 
         <div className="mb-3 flex items-center justify-between">

@@ -14,14 +14,14 @@ const DEFAULT_PANELS = [
     image:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90",
     buttonText: "Explore Residential",
-    buttonLink: "/services",
+    buttonLink: "/residential",
   },
   {
     heading: "Commercial Solutions",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=90",
     buttonText: "Explore Commercial",
-    buttonLink: "/services/commercial-solutions",
+    buttonLink: "/commercial",
   },
 ];
 
@@ -66,7 +66,7 @@ function Panel({ heading, image, buttonText, buttonLink, index }) {
 
         <div className="mt-8">
           <Link
-            href={buttonLink || "/services"}
+            href={buttonLink || "/"}
             className="group/link inline-flex items-center gap-5 border-b border-white/50 pb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:border-white"
           >
             {buttonText || "Explore"}

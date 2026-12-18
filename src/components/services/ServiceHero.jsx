@@ -32,7 +32,7 @@ export default function ServiceHero({ service }) {
 
             <span>/</span>
 
-            <Link href="/services" className="transition hover:text-brand">
+            <Link href="/" className="transition hover:text-brand">
               Services
             </Link>
 

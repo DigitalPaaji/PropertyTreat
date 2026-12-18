@@ -23,7 +23,7 @@ export const normalizeAbout = (data = {}) => ({
     buttonLink: firstValue(
       data.hero?.buttonLink,
       data.hero?.buttonHref,
-      "/services"
+      "/"
     ),
   },
 
@@ -64,7 +64,7 @@ export const normalizeAbout = (data = {}) => ({
       buttonLink: firstValue(
         data.propertySection?.residential?.buttonLink,
         data.propertySection?.residential?.href,
-        "/services"
+        "/"
       ),
     },
 

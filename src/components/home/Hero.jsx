@@ -38,7 +38,7 @@ const FALLBACK_SLIDES = [
       { value: "04", label: "Core solution pillars" },
     ],
     buttonText: "Explore Services",
-    buttonLink: "/services",
+    buttonLink: "/",
   },
 ];
 
@@ -251,7 +251,7 @@ export default function Hero({ settings }) {
                 )}
 
                 <Link
-                  href={slide.buttonLink || "/services"}
+                  href={slide.buttonLink || "/"}
                   className="fd group mt-7 inline-flex items-center gap-4 rounded-full bg-brand-deep py-1.5 pl-6 pr-1.5 text-sm font-semibold transition-colors hover:bg-brand"
                 >
                   {slide.buttonText || exploreText}
@@ -314,7 +314,7 @@ export default function Hero({ settings }) {
 
         {/* Bottom-right notch */}
         <Link
-          href={activeSlide.buttonLink || "/services"}
+          href={activeSlide.buttonLink || "/"}
           className="notch notch-br absolute bottom-0 right-0 flex items-center gap-1.5 rounded-tl-[22px] px-5 py-3.5 text-xs font-semibold text-ink transition-colors hover:text-brand md:px-6 md:text-[13px]"
         >
           {exploreText}
