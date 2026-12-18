@@ -15,6 +15,10 @@ export const metadata = {
   title: "Property Treat Canada | Smart Property Solutions",
   description:
     "Protect, secure, style and automate your residential or commercial property.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }) {
