@@ -41,11 +41,11 @@ export default function ServiceProductGrid({ service }) {
 
                 {/* Product Title */}
                 <div className="flex items-center justify-between gap-4 border-b border-[#24211F]/10 py-5">
-                  <h3 className="text-sm font-semibold leading-6 text-[#24211F] transition-colors duration-300 group-hover:text-[#C6382B] md:text-base">
+                  <h3 className="text-sm font-semibold leading-6 text-[#24211F] transition-colors duration-300 group-hover:text-[#E76425] md:text-base">
                     {item.title}
                   </h3>
 
-                  <span className="shrink-0 text-lg text-[#C6382B] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                  <span className="shrink-0 text-lg text-[#E76425] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                     ↗
                   </span>
                 </div>
@@ -63,7 +63,7 @@ export default function ServiceProductGrid({ service }) {
 
           <a
             href="/contact"
-            className="w-fit border-b border-[#C6382B] pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#C6382B] transition-all hover:pr-2"
+            className="w-fit border-b border-[#E76425] pb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#E76425] transition-all hover:pr-2"
           >
             Discuss Your Project ↗
           </a>

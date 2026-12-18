@@ -206,7 +206,7 @@ const Reveal = ({
 
 function ContactField({ field }) {
   const commonClasses =
-    "w-full border-b border-[#DCD9D3] bg-transparent px-0 py-3 text-sm text-[#242321] outline-none transition-colors placeholder:text-[#A19D96] focus:border-[#C6382B]";
+    "w-full border-b border-[#DCD9D3] bg-transparent px-0 py-3 text-sm text-[#242321] outline-none transition-colors placeholder:text-[#A19D96] focus:border-[#E76425]";
 
   const fieldName = field.name;
   const fieldType = field.type || "text";
@@ -220,7 +220,7 @@ function ContactField({ field }) {
         >
           {field.label}
           {field.required && (
-            <span className="ml-1 text-[#C6382B]">*</span>
+            <span className="ml-1 text-[#E76425]">*</span>
           )}
         </label>
 
@@ -245,7 +245,7 @@ function ContactField({ field }) {
         >
           {field.label}
           {field.required && (
-            <span className="ml-1 text-[#C6382B]">*</span>
+            <span className="ml-1 text-[#E76425]">*</span>
           )}
         </label>
 
@@ -292,7 +292,7 @@ function ContactField({ field }) {
       >
         {field.label}
         {field.required && (
-          <span className="ml-1 text-[#C6382B]">*</span>
+          <span className="ml-1 text-[#E76425]">*</span>
         )}
       </label>
 
@@ -495,12 +495,12 @@ export default function ContactPage() {
     <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em]">
       <Link
         href="/"
-        className="text-[#89847E] transition-colors hover:text-[#C6382B]"
+        className="text-[#89847E] transition-colors hover:text-[#E76425]"
       >
         Home
       </Link>
 
-      <span className="text-[#C6382B]">/</span>
+      <span className="text-[#E76425]">/</span>
 
       <span className="text-[#1D1C1A]">Contact</span>
     </div>
@@ -522,8 +522,8 @@ export default function ContactPage() {
           <Reveal>
             <div className="flex h-full flex-col justify-center">
 
-              <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
-                <span className="h-px w-7 bg-[#C6382B]" />
+              <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#E76425]">
+                <span className="h-px w-7 bg-[#E76425]" />
                 {intro.eyebrow || "GET IN TOUCH"}
               </p>
 
@@ -549,7 +549,7 @@ export default function ContactPage() {
 
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
                       <FiPhone />
                     </span>
 
@@ -561,7 +561,7 @@ export default function ContactPage() {
                   {details.phone ? (
                     <a
                       href={`tel:${details.phone.replace(/[^\d+]/g, "")}`}
-                      className="text-sm text-[#77716C] transition-colors hover:text-[#C6382B]"
+                      className="text-sm text-[#77716C] transition-colors hover:text-[#E76425]"
                     >
                       {details.phone}
                     </a>
@@ -576,7 +576,7 @@ export default function ContactPage() {
 
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
                       <FiMapPin />
                     </span>
 
@@ -594,7 +594,7 @@ export default function ContactPage() {
 
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
                       <FiMail />
                     </span>
 
@@ -606,7 +606,7 @@ export default function ContactPage() {
                   {details.email ? (
                     <a
                       href={`mailto:${details.email}`}
-                      className="break-all text-sm text-[#77716C] transition-colors hover:text-[#C6382B]"
+                      className="break-all text-sm text-[#77716C] transition-colors hover:text-[#E76425]"
                     >
                       {details.email}
                     </a>
@@ -621,7 +621,7 @@ export default function ContactPage() {
 
                 <div>
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
                       <FiCheck />
                     </span>
 
@@ -659,7 +659,7 @@ export default function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={social.name || social.platform}
-                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE7E2] text-[#5E5A55] transition-all hover:border-[#C6382B] hover:bg-[#C6382B] hover:text-white"
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE7E2] text-[#5E5A55] transition-all hover:border-[#E76425] hover:bg-[#E76425] hover:text-white"
                         >
                           <Icon size={14} />
                         </a>
@@ -678,7 +678,7 @@ export default function ContactPage() {
             <div className="rounded-[20px] bg-[#F5F5F4] p-6 sm:p-9 md:p-12">
 
               <div className="mb-8">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E76425]">
                   {form.eyebrow || "SEND AN ENQUIRY"}
                 </p>
 
@@ -694,7 +694,7 @@ export default function ContactPage() {
               {loading ? (
                 <div className="flex min-h-[250px] items-center justify-center">
                   <div className="flex items-center gap-3 text-sm text-[#77716C]">
-                    <FiLoader className="animate-spin text-[#C6382B]" />
+                    <FiLoader className="animate-spin text-[#E76425]" />
                     Loading contact form...
                   </div>
                 </div>
@@ -715,7 +715,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={submitting || fields.length === 0}
-                      className="group inline-flex items-center gap-4 rounded-full bg-[#1D1C1A] px-6 py-4 text-sm font-semibold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:bg-[#C6382B] disabled:cursor-not-allowed disabled:opacity-60"
+                      className="group inline-flex items-center gap-4 rounded-full bg-[#1D1C1A] px-6 py-4 text-sm font-semibold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:bg-[#E76425] disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {submitting ? "Submitting..." : form.submitLabel || "Send an Enquiry"}
 
@@ -925,7 +925,7 @@ export default function ContactPage() {
 
 // function ContactField({ field }) {
 //   const commonClasses =
-//     "w-full border-b border-[#DCD9D3] bg-transparent px-0 py-3 text-sm text-[#242321] outline-none transition-colors placeholder:text-[#A19D96] focus:border-[#C6382B]";
+//     "w-full border-b border-[#DCD9D3] bg-transparent px-0 py-3 text-sm text-[#242321] outline-none transition-colors placeholder:text-[#A19D96] focus:border-[#E76425]";
 
 //   return (
 //     <div className="w-full">
@@ -1033,10 +1033,10 @@ export default function ContactPage() {
 //               {/* Breadcrumb */}
 //               <div className="absolute bottom-0 right-5 rounded-t-xl bg-white px-6 py-3 sm:right-10">
 //                 <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em]">
-//                   <Link href="/" className="text-[#89847E] hover:text-[#C6382B]">
+//                   <Link href="/" className="text-[#89847E] hover:text-[#E76425]">
 //                     Home
 //                   </Link>
-//                   <span className="text-[#C6382B]">/</span>
+//                   <span className="text-[#E76425]">/</span>
 //                   <span className="text-[#1D1C1A]">Contact</span>
 //                 </div>
 //               </div>
@@ -1057,8 +1057,8 @@ export default function ContactPage() {
 //           <Reveal>
 //             <div className="flex h-full flex-col justify-center">
 
-//               <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
-//                 <span className="h-px w-7 bg-[#C6382B]" />
+//               <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#E76425]">
+//                 <span className="h-px w-7 bg-[#E76425]" />
 //                 GET IN TOUCH
 //               </p>
 
@@ -1084,7 +1084,7 @@ export default function ContactPage() {
 //                 {/* Phone */}
 //                 <div>
 //                   <div className="mb-4 flex items-center gap-3">
-//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
 //                       <FiPhone />
 //                     </span>
 
@@ -1096,7 +1096,7 @@ export default function ContactPage() {
 //                   {contactDetails.phone ? (
 //                     <a
 //                       href={`tel:${contactDetails.phone.replace(/\s/g, "")}`}
-//                       className="text-sm text-[#77716C] transition-colors hover:text-[#C6382B]"
+//                       className="text-sm text-[#77716C] transition-colors hover:text-[#E76425]"
 //                     >
 //                       {contactDetails.phone}
 //                     </a>
@@ -1110,7 +1110,7 @@ export default function ContactPage() {
 //                 {/* Location */}
 //                 <div>
 //                   <div className="mb-4 flex items-center gap-3">
-//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
 //                       <FiMapPin />
 //                     </span>
 
@@ -1127,7 +1127,7 @@ export default function ContactPage() {
 //                 {/* Email */}
 //                 <div>
 //                   <div className="mb-4 flex items-center gap-3">
-//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
 //                       <FiMail />
 //                     </span>
 
@@ -1139,7 +1139,7 @@ export default function ContactPage() {
 //                   {contactDetails.email ? (
 //                     <a
 //                       href={`mailto:${contactDetails.email}`}
-//                       className="break-all text-sm text-[#77716C] transition-colors hover:text-[#C6382B]"
+//                       className="break-all text-sm text-[#77716C] transition-colors hover:text-[#E76425]"
 //                     >
 //                       {contactDetails.email}
 //                     </a>
@@ -1153,7 +1153,7 @@ export default function ContactPage() {
 //                 {/* Availability */}
 //                 <div>
 //                   <div className="mb-4 flex items-center gap-3">
-//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+//                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
 //                       <FiCheck />
 //                     </span>
 
@@ -1187,7 +1187,7 @@ export default function ContactPage() {
 //                           target="_blank"
 //                           rel="noopener noreferrer"
 //                           aria-label={social.name}
-//                           className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE7E2] text-[#5E5A55] transition-all hover:border-[#C6382B] hover:bg-[#C6382B] hover:text-white"
+//                           className="flex h-9 w-9 items-center justify-center rounded-full border border-[#EAE7E2] text-[#5E5A55] transition-all hover:border-[#E76425] hover:bg-[#E76425] hover:text-white"
 //                         >
 //                           <Icon size={14} />
 //                         </a>
@@ -1205,7 +1205,7 @@ export default function ContactPage() {
 //             <div className="rounded-[20px] bg-[#F5F5F4] p-6 sm:p-9 md:p-12">
 
 //               <div className="mb-8">
-//                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+//                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E76425]">
 //                   SEND AN ENQUIRY
 //                 </p>
 
@@ -1228,7 +1228,7 @@ export default function ContactPage() {
 //                 <div className="pt-3">
 //                   <button
 //                     type="submit"
-//                     className="group inline-flex items-center gap-4 rounded-full bg-[#1D1C1A] px-6 py-4 text-sm font-semibold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:bg-[#C6382B]"
+//                     className="group inline-flex items-center gap-4 rounded-full bg-[#1D1C1A] px-6 py-4 text-sm font-semibold uppercase tracking-[0.13em] text-white transition-all duration-300 hover:bg-[#E76425]"
 //                   >
 //                     Send an Enquiry
 

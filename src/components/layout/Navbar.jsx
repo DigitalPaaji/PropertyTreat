@@ -193,7 +193,7 @@ export default function Navbar() {
             aria-label="Property Treat Canada home"
             onClick={closeMobileMenu}
           >
-            <Logo className="h-6 w-auto md:h-7" cream={false} />
+            <Logo className="h-12 w-auto md:h-12" cream={false} />
           </Link>
 
           {/* Desktop Navigation */}

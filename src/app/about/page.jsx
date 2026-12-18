@@ -413,7 +413,7 @@ export default function AboutPage() {
     return (
       <main className="flex min-h-[70vh] items-center justify-center bg-white">
         <div className="text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[#EAE7E2] border-t-[#C6382B]" />
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[#EAE7E2] border-t-[#E76425]" />
           <p className="text-xs uppercase tracking-[0.15em] text-[#77716C]">
             Loading Property Treat...
           </p>
@@ -443,8 +443,8 @@ export default function AboutPage() {
 
           <Reveal>
             <div className="mb-9 flex items-center gap-3">
-              <span className="h-px w-8 bg-[#C6382B]" />
-              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6382B]">
+              <span className="h-px w-8 bg-[#E76425]" />
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E76425]">
                 PROPERTY TREAT CANADA / ABOUT US
               </p>
             </div>
@@ -455,7 +455,7 @@ export default function AboutPage() {
             <Reveal>
               <h1 className="max-w-3xl text-[clamp(2.4rem,4.5vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.055em]">
                 Everything your property needs.
-                <span className="text-[#C6382B]">
+                <span className="text-[#E76425]">
                   {" "}All in one place.
                 </span>
               </h1>
@@ -471,7 +471,7 @@ export default function AboutPage() {
 
                 {/* <Link
                   href="/services"
-                  className="group mt-6 inline-flex items-center gap-4 border-b border-[#C6382B]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C6382B]"
+                  className="group mt-6 inline-flex items-center gap-4 border-b border-[#E76425]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E76425]"
                 >
                   Explore Our Services
                   <FiArrowUpRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -514,7 +514,7 @@ export default function AboutPage() {
             <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#77716C]">
               Residential & Commercial Solutions
             </p>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#C6382B]">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[#E76425]">
               One Property. Multiple Possibilities.
             </p>
           </div>
@@ -528,13 +528,13 @@ export default function AboutPage() {
 
           <Reveal>
             <div>
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E76425]">
                 WHO WE ARE
               </p>
 
               <h2 className="max-w-xl text-3xl font-medium leading-[1.15] tracking-[-0.04em] md:text-5xl">
                 More than one service.
-                <span className="text-[#C6382B]"> A complete property approach.</span>
+                <span className="text-[#E76425]"> A complete property approach.</span>
               </h2>
             </div>
           </Reveal>
@@ -662,13 +662,13 @@ export default function AboutPage() {
           <Reveal>
             <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E76425]">
                   WHAT WE BRING TOGETHER
                 </p>
 
                 <h2 className="text-3xl font-medium leading-tight tracking-[-0.04em] md:text-5xl">
                   Multiple specialties.
-                  <span className="text-[#C6382B]"> One property partner.</span>
+                  <span className="text-[#E76425]"> One property partner.</span>
                 </h2>
 
                 <p className="mt-5 max-w-xl text-[13px] leading-7 text-[#77716C]">
@@ -679,7 +679,7 @@ export default function AboutPage() {
 
               {/* <Link
                 href="/services"
-                className="group inline-flex w-fit items-center gap-3 border-b border-[#C6382B]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#C6382B]"
+                className="group inline-flex w-fit items-center gap-3 border-b border-[#E76425]/40 pb-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#E76425]"
               >
                 View All Services
                 <FiArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -717,7 +717,7 @@ export default function AboutPage() {
             />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <Icon className="text-4xl text-[#C6382B]" />
+              <Icon className="text-4xl text-[#E76425]" />
             </div>
           )}
 
@@ -727,18 +727,18 @@ export default function AboutPage() {
             {String(index + 1).padStart(2, "0")}
           </span> */}
 
-          {/* <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center bg-white text-[#C6382B] transition-colors group-hover:bg-[#C6382B] group-hover:text-white">
+          {/* <span className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center bg-white text-[#E76425] transition-colors group-hover:bg-[#E76425] group-hover:text-white">
             <Icon className="text-lg" />
           </span> */}
         </div>
 
         <div className="border-b border-[#EAE7E2] py-6">
           <div className="flex items-start justify-between gap-4">
-            <h3 className="text-xl font-medium tracking-[-0.03em] transition-colors group-hover:text-[#C6382B]">
+            <h3 className="text-xl font-medium tracking-[-0.03em] transition-colors group-hover:text-[#E76425]">
               {service.title}
             </h3>
 
-            <FiArrowUpRight className="mt-1 shrink-0 text-lg text-[#C6382B] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+            <FiArrowUpRight className="mt-1 shrink-0 text-lg text-[#E76425] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
           </div>
 
           <p className="mt-3 text-[12px] leading-6 text-[#77716C]">
@@ -752,14 +752,14 @@ export default function AboutPage() {
                   key={itemIndex}
                   className="flex items-start gap-2 text-[11px] text-[#5F5B56]"
                 >
-                  <FiCheck className="mt-0.5 shrink-0 text-[#C6382B]" />
+                  <FiCheck className="mt-0.5 shrink-0 text-[#E76425]" />
                   {item}
                 </li>
               ))}
             </ul>
           )}
 
-          <p className="mt-6 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#C6382B]">
+          <p className="mt-6 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#E76425]">
             Explore Service
           </p>
         </div>
@@ -778,7 +778,7 @@ export default function AboutPage() {
 
           <Reveal>
             <div className="mb-12 max-w-2xl">
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E76425]">
                 WHERE WE MAKE A DIFFERENCE
               </p>
 
@@ -872,13 +872,13 @@ export default function AboutPage() {
 
           <Reveal>
             <div className="lg:sticky lg:top-32">
-              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
+              <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E76425]">
                 WHY PROPERTY TREAT
               </p>
 
               <h2 className="text-3xl font-medium leading-tight tracking-[-0.04em] md:text-5xl">
                 Different needs.
-                <span className="text-[#C6382B]"> One place to start.</span>
+                <span className="text-[#E76425]"> One place to start.</span>
               </h2>
 
               <p className="mt-6 max-w-md text-[13px] leading-7 text-[#77716C]">
@@ -889,7 +889,7 @@ export default function AboutPage() {
 
               <Link
                 href="/contact"
-                className="group mt-8 inline-flex items-center gap-4 bg-[#C6382B] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#A92D27]"
+                className="group mt-8 inline-flex items-center gap-4 bg-[#E76425] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#A92D27]"
               >
                 Discuss Your Project
                 <FiArrowUpRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -904,7 +904,7 @@ export default function AboutPage() {
     delay={index * 0.08}
   >
     <div className="grid gap-4 border-b border-[#EAE7E2] py-7 sm:grid-cols-[60px_1fr]">
-      <span className="text-[11px] font-semibold tracking-[0.15em] text-[#C6382B]">
+      <span className="text-[11px] font-semibold tracking-[0.15em] text-[#E76425]">
         {String(index + 1).padStart(2, "0")}
       </span>
 
@@ -954,7 +954,7 @@ export default function AboutPage() {
                 <div className="mt-9 flex flex-wrap gap-4">
                   <Link
                     href="/contact"
-                    className="group inline-flex items-center gap-4 bg-[#C6382B] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#A92D27]"
+                    className="group inline-flex items-center gap-4 bg-[#E76425] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#A92D27]"
                   >
                     Get In Touch
                     <FiArrowUpRight className="text-lg transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

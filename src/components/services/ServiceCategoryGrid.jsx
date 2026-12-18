@@ -13,7 +13,7 @@ export default function ServiceCategoryGrid({
     <section className="bg-[#F9F8F6] px-5 py-20 text-[#24211F] md:px-12 lg:px-20 lg:py-28">
       <div className="mx-auto max-w-[1500px]">
         <div className="mb-12 max-w-2xl">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C6382B]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E76425]">
             Explore Our Solutions
           </p>
 
@@ -60,13 +60,13 @@ export default function ServiceCategoryGrid({
 
                 <div className="p-6">
                   <div className="mb-4 flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C6382B]">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E76425]">
                       {service.number || "SERVICE"}
                     </span>
 
                     <FiArrowUpRight
                       size={19}
-                      className="text-[#C6382B] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      className="text-[#E76425] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                     />
                   </div>
 
@@ -80,7 +80,7 @@ export default function ServiceCategoryGrid({
                     </p>
                   )}
 
-                  <span className="mt-6 inline-block border-b border-[#C6382B]/40 pb-1 text-[10px] font-bold uppercase tracking-[0.15em] text-[#C6382B]">
+                  <span className="mt-6 inline-block border-b border-[#E76425]/40 pb-1 text-[10px] font-bold uppercase tracking-[0.15em] text-[#E76425]">
                     Explore Service
                   </span>
                 </div>

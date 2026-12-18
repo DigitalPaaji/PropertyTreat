@@ -61,7 +61,7 @@ const MaskedHeading = ({
   const lineRefs = useRef([]);
   const boxesRef = useRef([]);
   const statesRef = useRef([]);
-  const tweenRef = useRef(null);
+  // const tweenRef = useRef(null);
   const offsetRef = useRef({ x: 0, y: 0, tx: 0, ty: 0, zoom: 0, px: 0, py: 0, sx: 0, sy: 0, lit: false });
   const paintRef = useRef({ transform: '', filter: '', spot: '' });
   const wakeRef = useRef(() => {});
@@ -407,29 +407,40 @@ const MaskedHeading = ({
     sync();
   }, [sync, words, tag, align, weight, tracking, lineHeight, textScale, outline]);
 
-  useIsomorphicLayoutEffect(() => {
-    const root = rootRef.current;
-    const layer = revealRef.current;
 
-    if (!root || !layer) return undefined;
+useIsomorphicLayoutEffect(() => {
+  const root = rootRef.current;
+  const layer = revealRef.current;
 
-    const states = glyphs.map(() => ({ x: 0, y: 0, s: 1 }));
-    statesRef.current = states;
+  if (!root || !layer) return;
 
-    if (!states.length) return undefined;
+  const states = glyphs.map(() => ({
+    x: 0,
+    y: 0,
+    s: 1,
+  }));
 
-    const em = () => parseFloat(window.getComputedStyle(root).fontSize) || 48;
-    const wordDelay = i => glyphs[i].w * stagger;
-    const letterDelay = i => i * stagger * 0.35;
+  statesRef.current = states;
+
+  if (!states.length) return;
+
+  const ctx = gsap.context(() => {
+    const em = () =>
+      parseFloat(window.getComputedStyle(root).fontSize) || 48;
+
+    const wordDelay = (i) => glyphs[i].w * stagger;
+    const letterDelay = (i) => i * stagger * 0.35;
 
     const clearLayer = () => {
-      gsap.set(layer, { opacity: 1, scale: 1 });
-      layer.style.clipPath = '';
-      layer.style.filter = '';
+      gsap.set(layer, {
+        opacity: 1,
+        scale: 1,
+        clearProps: "filter,clipPath",
+      });
     };
 
     const settle = () => {
-      states.forEach(st => {
+      states.forEach((st) => {
         st.x = 0;
         st.y = 0;
         st.s = 1;
@@ -442,64 +453,64 @@ const MaskedHeading = ({
     const rest = () => {
       const size = em();
 
-      if (reveal === 'rise') {
-        states.forEach(st => {
+      if (reveal === "rise") {
+        states.forEach((st) => {
           st.y = size * 1.15;
         });
-      } else if (reveal === 'scale') {
-        states.forEach(st => {
+      } else if (reveal === "scale") {
+        states.forEach((st) => {
           st.y = size * 0.1;
           st.s = 0;
         });
-      } else if (reveal === 'blur') {
-        states.forEach(st => {
+      } else if (reveal === "blur") {
+        states.forEach((st) => {
           st.x = 0.22;
         });
 
         gsap.set(layer, { opacity: 0 });
-        layer.style.filter = `blur(${(size * 0.3).toFixed(2)}px)`;
-      } else if (reveal === 'wipe') {
-        layer.style.clipPath = 'inset(0% 100% 0% 0%)';
-      } else if (reveal === 'fade') {
-        gsap.set(layer, { opacity: 0, scale: 1.08 });
+        layer.style.filter = `blur(${size * 0.3}px)`;
+      } else if (reveal === "wipe") {
+        layer.style.clipPath = "inset(0% 100% 0% 0%)";
+      } else if (reveal === "fade") {
+        gsap.set(layer, {
+          opacity: 0,
+          scale: 1.08,
+        });
       }
 
       renderGlyphs();
     };
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    const reduce = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    )?.matches;
 
-    if (reveal === 'none' || reduce) {
+    if (reveal === "none" || reduce) {
       settle();
-      return undefined;
+      return;
     }
 
     const play = () => {
-      tweenRef.current?.kill();
-
       const size = em();
 
-      if (reveal === 'rise') {
+      if (reveal === "rise") {
         clearLayer();
 
-        tweenRef.current = gsap.fromTo(
+        gsap.fromTo(
           states,
           { x: 0, y: size * 1.15, s: 1 },
           {
             y: 0,
             duration,
             stagger: wordDelay,
-            ease: 'power4.out',
-            overwrite: 'auto',
-            onUpdate: renderGlyphs
+            ease: "power4.out",
+            onUpdate: renderGlyphs,
           }
         );
-
-        renderGlyphs();
-      } else if (reveal === 'scale') {
+      } else if (reveal === "scale") {
         clearLayer();
 
-        tweenRef.current = gsap.fromTo(
+        gsap.fromTo(
           states,
           { x: 0, y: size * 0.1, s: 0 },
           {
@@ -507,26 +518,36 @@ const MaskedHeading = ({
             s: 1,
             duration,
             stagger: letterDelay,
-            ease: 'expo.out',
-            overwrite: 'auto',
-            onUpdate: renderGlyphs
+            ease: "expo.out",
+            onUpdate: renderGlyphs,
           }
         );
+      } else if (reveal === "blur") {
+        const focus = {
+          blur: size * 0.3,
+          opacity: 0,
+        };
 
-        renderGlyphs();
-      } else if (reveal === 'blur') {
-        const focus = { blur: size * 0.3, opacity: 0 };
+        gsap.set(layer, {
+          scale: 1,
+          opacity: 0,
+        });
 
-        gsap.set(layer, { scale: 1, opacity: 0 });
-        layer.style.clipPath = '';
-        layer.style.filter = `blur(${focus.blur.toFixed(2)}px)`;
+        layer.style.clipPath = "";
+        layer.style.filter = `blur(${focus.blur}px)`;
 
-        const timeline = gsap.timeline({ onUpdate: renderGlyphs });
+        const timeline = gsap.timeline({
+          onUpdate: renderGlyphs,
+        });
 
         timeline.fromTo(
           states,
           { x: 0.22, y: 0, s: 1 },
-          { x: 0, duration: duration * 1.2, ease: 'expo.out' },
+          {
+            x: 0,
+            duration: duration * 1.2,
+            ease: "expo.out",
+          },
           0
         );
 
@@ -536,85 +557,103 @@ const MaskedHeading = ({
             blur: 0,
             opacity: 1,
             duration: duration * 1.2,
-            ease: 'power2.out',
+            ease: "power2.out",
             onUpdate: () => {
-              layer.style.filter = focus.blur > 0.05 ? `blur(${focus.blur.toFixed(2)}px)` : '';
-              layer.style.opacity = focus.opacity.toFixed(3);
-            }
+              layer.style.filter =
+                focus.blur > 0.05
+                  ? `blur(${focus.blur}px)`
+                  : "";
+
+              layer.style.opacity = focus.opacity;
+            },
           },
           0
         );
-
-        tweenRef.current = timeline;
-        renderGlyphs();
-      } else if (reveal === 'wipe') {
+      } else if (reveal === "wipe") {
         settle();
-        layer.style.clipPath = 'inset(0% 100% 0% 0%)';
 
         const state = { p: 100 };
 
-        tweenRef.current = gsap.to(state, {
+        layer.style.clipPath = "inset(0% 100% 0% 0%)";
+
+        gsap.to(state, {
           p: 0,
           duration,
-          ease: 'power3.inOut',
-          overwrite: 'auto',
+          ease: "power3.inOut",
           onUpdate: () => {
-            layer.style.clipPath = `inset(0% ${state.p}% 0% 0%)`;
-          }
+            layer.style.clipPath =
+              `inset(0% ${state.p}% 0% 0%)`;
+          },
         });
       } else {
         settle();
 
-        tweenRef.current = gsap.fromTo(
+        gsap.fromTo(
           layer,
           { opacity: 0, scale: 1.08 },
           {
             opacity: 1,
             scale: 1,
             duration,
-            ease: 'power3.out',
-            overwrite: 'auto'
+            ease: "power3.out",
           }
         );
       }
     };
 
-    if (trigger === 'hover') {
+    if (trigger === "hover") {
       settle();
-      root.addEventListener('pointerenter', play);
+
+      root.addEventListener("pointerenter", play);
 
       return () => {
-        root.removeEventListener('pointerenter', play);
-        tweenRef.current?.kill();
+        root.removeEventListener("pointerenter", play);
       };
     }
 
-    if (trigger === 'view') {
+    if (trigger === "view") {
       settle();
       rest();
 
-      const io = new IntersectionObserver(
-        entries => {
-          if (entries.some(e => e.isIntersecting)) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
             play();
-            io.disconnect();
           }
         },
         { threshold: 0.25 }
       );
 
-      io.observe(root);
+      observer.observe(root);
 
-      return () => {
-        io.disconnect();
-        tweenRef.current?.kill();
-      };
+      return () => observer.disconnect();
     }
 
     play();
+  }, root);
 
-    return () => tweenRef.current?.kill();
-  }, [reveal, trigger, duration, stagger, glyphs, renderGlyphs]);
+  return () => {
+    ctx.revert();
+
+    states.forEach((st) => {
+      st.x = 0;
+      st.y = 0;
+      st.s = 1;
+    });
+
+    if (statesRef.current === states) {
+      statesRef.current = [];
+    }
+  };
+}, [
+  reveal,
+  trigger,
+  duration,
+  stagger,
+  glyphs,
+  renderGlyphs,
+]);
 
   const Tag = tag;
 

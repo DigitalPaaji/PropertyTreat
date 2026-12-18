@@ -28,14 +28,14 @@ export default function ServiceDifference() {
         {/* Section Heading */}
         <div className="mb-14 flex flex-col gap-5 md:mb-20 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6382B]">
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E76425]">
               ABOUT PROPERTY TREAT CANADA
             </p>
 
             <h2 className="max-w-3xl text-[clamp(2.8rem,6vw,6rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#1B1B1B]">
               One property.
               <br />
-              <span className="text-[#C6382B]">
+              <span className="text-[#E76425]">
                 Every possibility.
               </span>
             </h2>
@@ -94,14 +94,14 @@ export default function ServiceDifference() {
               {highlights.map((item) => (
                 <div
                   key={item.number}
-                  className="group grid grid-cols-[38px_1fr] gap-5 border-b border-[#DDD7CF] py-6 transition-colors duration-300 hover:border-[#C6382B]"
+                  className="group grid grid-cols-[38px_1fr] gap-5 border-b border-[#DDD7CF] py-6 transition-colors duration-300 hover:border-[#E76425]"
                 >
-                  <span className="pt-1 text-[11px] text-[#C6382B]">
+                  <span className="pt-1 text-[11px] text-[#E76425]">
                     {item.number}
                   </span>
 
                   <div>
-                    <h3 className="text-[16px] font-medium tracking-tight text-[#24211F] transition-colors duration-300 group-hover:text-[#C6382B]">
+                    <h3 className="text-[16px] font-medium tracking-tight text-[#24211F] transition-colors duration-300 group-hover:text-[#E76425]">
                       {item.title}
                     </h3>
 
@@ -115,7 +115,7 @@ export default function ServiceDifference() {
 
             <a
               href="/about"
-              className="mt-9 inline-flex w-fit items-center gap-4 border-b border-[#C6382B] pb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#24211F] transition-colors duration-300 hover:text-[#C6382B]"
+              className="mt-9 inline-flex w-fit items-center gap-4 border-b border-[#E76425] pb-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#24211F] transition-colors duration-300 hover:text-[#E76425]"
             >
               Discover Our Approach
               <span className="text-lg">↗</span>

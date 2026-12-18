@@ -38,7 +38,7 @@ export default function PropertyCareSection() {
 
           <a
             href="/contact"
-            className="group inline-flex w-fit items-center gap-4 rounded-full bg-[#C6382B] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#101C2B]"
+            className="group inline-flex w-fit items-center gap-4 rounded-full bg-[#E76425] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#101C2B]"
           >
             Explore Property Care
             <FiArrowUpRight

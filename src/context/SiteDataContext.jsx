@@ -60,46 +60,61 @@ export function SiteDataProvider({ children }) {
   }, [fetchServices, fetchPillars]);
 
 
-
-
-
-
 const [footer, setFooter] = useState(null);
 
 useEffect(() => {
-  const fetchSiteData = async () => {
+  refreshSiteData();
+}, [refreshSiteData]);
+
+useEffect(() => {
+  const fetchFooter = async () => {
     try {
-      setServicesLoading(true);
-      setServicesError(null);
-
-      const [servicesResponse, footerResponse] =
-        await Promise.all([
-          api.getServices(),
-          api.getFooter(),
-        ]);
-
-      setServices(
-        Array.isArray(servicesResponse.data)
-          ? servicesResponse.data
-          : []
-      );
-
-      setFooter(footerResponse.data || null);
+      const result = await api.getFooter();
+      setFooter(result.data || null);
     } catch (error) {
-      console.error("Error fetching site data:", error);
-      setServicesError(error.message);
-    } finally {
-      setServicesLoading(false);
+      console.error("Footer API error:", error);
     }
   };
 
-  fetchSiteData();
+  fetchFooter();
 }, []);
 
 
-  useEffect(() => {
-    refreshSiteData();
-  }, [refreshSiteData]);
+
+// useEffect(() => {
+//   const fetchSiteData = async () => {
+//     try {
+//       setServicesLoading(true);
+//       setServicesError(null);
+
+//       const [servicesResponse, footerResponse] =
+//         await Promise.all([
+//           api.getServices(),
+//           api.getFooter(),
+//         ]);
+
+//       setServices(
+//         Array.isArray(servicesResponse.data)
+//           ? servicesResponse.data
+//           : []
+//       );
+
+//       setFooter(footerResponse.data || null);
+//     } catch (error) {
+//       console.error("Error fetching site data:", error);
+//       setServicesError(error.message);
+//     } finally {
+//       setServicesLoading(false);
+//     }
+//   };
+
+//   fetchSiteData();
+// }, []);
+
+
+//   useEffect(() => {
+//     refreshSiteData();
+//   }, [refreshSiteData]);
 
   return (
     <SiteDataContext.Provider

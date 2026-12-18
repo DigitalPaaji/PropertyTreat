@@ -47,9 +47,9 @@ export default function ServiceIntro({ otherServices = [] }) {
   return (
     <section className="relative isolate bg-[#151515] py-24 text-white md:py-32">
       {/* Background lighting */}
-      <div className="pointer-events-none absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-[#C6382B]/[0.07] blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[500px] w-[500px] rounded-full bg-[#E76425]/[0.07] blur-[130px]" />
 
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#C6382B]/[0.04] blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[400px] w-[400px] rounded-full bg-[#E76425]/[0.04] blur-[120px]" />
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-12 lg:px-20 xl:px-28">
 
@@ -60,15 +60,15 @@ export default function ServiceIntro({ otherServices = [] }) {
 <div className="relative z-20 h-fit min-w-0 self-start lg:sticky lg:top-28 lg:self-start">
             <div className="space-y-7">
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#C6382B]/30 bg-[#C6382B]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E4776D]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C6382B]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E76425]/30 bg-[#E76425]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E4776D]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#E76425]" />
                 Explore Our Services
               </span>
 
               <h2 className="text-4xl font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-5xl lg:text-[54px]">
                 More ways to
                 <br />
-                <span className="font-semibold text-[#D95649]">
+                <span className="font-semibold text-[#E76425]">
                   transform.
                 </span>
               </h2>
@@ -81,7 +81,7 @@ export default function ServiceIntro({ otherServices = [] }) {
 
               {/* Service Count */}
               <div className="flex items-center gap-4 pt-2">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C6382B]/35 bg-[#C6382B]/10 text-sm font-medium text-[#E4776D]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E76425]/35 bg-[#E76425]/10 text-sm font-medium text-[#E4776D]">
                   {String(services.length).padStart(2, "0")}
                 </div>
 
@@ -97,9 +97,9 @@ export default function ServiceIntro({ otherServices = [] }) {
               </div>
 
               <p className="pt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-white/30">
-                Protect <span className="px-1.5 text-[#C6382B]">·</span>
-                Secure <span className="px-1.5 text-[#C6382B]">·</span>
-                Style <span className="px-1.5 text-[#C6382B]">·</span>
+                Protect <span className="px-1.5 text-[#E76425]">·</span>
+                Secure <span className="px-1.5 text-[#E76425]">·</span>
+                Style <span className="px-1.5 text-[#E76425]">·</span>
                 Automate
               </p>
 
@@ -121,7 +121,7 @@ export default function ServiceIntro({ otherServices = [] }) {
 
                 <div className="mt-4 h-[2px] w-full overflow-hidden bg-white/10">
                   <div
-                    className="h-full bg-[#C6382B] transition-all duration-500"
+                    className="h-full bg-[#E76425] transition-all duration-500"
                     style={{
                       width: `${
                         ((activeIndex + 1) / services.length) * 100
@@ -153,7 +153,7 @@ export default function ServiceIntro({ otherServices = [] }) {
                 >
                   {/* Index and Category */}
                   <div className="mb-5 flex items-center justify-between gap-4">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D95649]">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E76425]">
                       {item.number || String(idx + 1).padStart(2, "0")}
 
                       <span className="px-2 text-white/25">/</span>
@@ -163,7 +163,7 @@ export default function ServiceIntro({ otherServices = [] }) {
 
                     <span
                       className={`h-px max-w-12 flex-1 transition-colors duration-500 ${
-                        isActive ? "bg-[#C6382B]" : "bg-white/15"
+                        isActive ? "bg-[#E76425]" : "bg-white/15"
                       }`}
                     />
                   </div>
@@ -189,7 +189,7 @@ export default function ServiceIntro({ otherServices = [] }) {
                       {item.title}
                     </h3>
 
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/45 transition-colors duration-300 group-hover:border-[#C6382B]/60 group-hover:text-[#E4776D]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/45 transition-colors duration-300 group-hover:border-[#E76425]/60 group-hover:text-[#E4776D]">
                       <FiArrowUpRight size={18} />
                     </div>
                   </Link>

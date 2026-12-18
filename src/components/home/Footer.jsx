@@ -99,7 +99,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="relative isolate overflow-hidden bg-gradient-to-b from-[#991c13] via-[#75130c] to-[#a7271e] text-[#F4F2ED]"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-[#b34410] via-[#8a3914] to-[#793313] text-[#F4F2ED]"
       aria-label="Property Treat Footer"
     >
       {/* Decorative overlay */}
@@ -115,7 +115,7 @@ export default function Footer() {
               aria-label="Property Treat home"
               className="inline-flex items-center gap-2 text-xl font-bold tracking-tight text-white"
             >
-              <Logo className="h-6 w-auto md:h-7" cream={true} />
+              <Logo className="h-9 w-auto md:h-12" cream={true} />
             </Link>
 
             <p className="mt-6 max-w-sm text-sm leading-7 text-white/70">
@@ -149,7 +149,7 @@ export default function Footer() {
                       aria-label={social.label || social.platform}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/75 backdrop-blur-sm transition duration-300 hover:border-[#C6382B] hover:bg-[#C6382B] hover:text-white"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/5 text-white/75 backdrop-blur-sm transition duration-300 hover:border-[#E76425] hover:bg-[#E76425] hover:text-white"
                     >
                       <Icon size={16} />
                     </a>

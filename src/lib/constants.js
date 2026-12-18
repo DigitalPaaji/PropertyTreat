@@ -1,5 +1,5 @@
-export const LOGO_SRC = "/logo.png";
-export const LOGO_CREAM_SRC = "/logo-cream.png";
+export const LOGO_SRC = "/logo.webp";
+export const LOGO_CREAM_SRC = "/logo-cream.webp";
 
 // NOTE: these are crops of the supplied red tower artwork, used as stand-ins.
 // Replace with real property photography (same file names) when available.

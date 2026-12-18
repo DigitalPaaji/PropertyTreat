@@ -129,8 +129,8 @@ export default function Testimonials({
         >
           <div className="max-w-2xl">
 
-            <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#C6382B]">
-              <span className="h-px w-8 bg-[#C6382B]" />
+            <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#E76425]">
+              <span className="h-px w-8 bg-[#E76425]" />
               {subtitle}
             </p>
 
@@ -144,7 +144,7 @@ export default function Testimonials({
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F8EEEC] text-[#C6382B]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F8EEEC] text-[#E76425]">
               <FiMessageSquare size={19} />
             </div>
 
@@ -178,7 +178,7 @@ export default function Testimonials({
 
               {/* TOP */}
               <div className="mb-7 flex items-center justify-between">
-                <div className="flex gap-1 text-[#C6382B]">
+                <div className="flex gap-1 text-[#E76425]">
                   {Array.from(
                     { length: Math.min(5, Math.max(0, item.rating || 0)) },
                     (_, index) => (
@@ -210,7 +210,7 @@ export default function Testimonials({
               {/* SERVICE TAG */}
               {item.service && (
                 <div className="mt-7 border-t border-[#EEEAE5] pt-5">
-                  <span className="inline-block bg-[#F8F2F0] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#C6382B]">
+                  <span className="inline-block bg-[#F8F2F0] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#E76425]">
                     {item.service}
                   </span>
                 </div>
@@ -219,7 +219,7 @@ export default function Testimonials({
               {/* CUSTOMER */}
               <div className="mt-5 flex items-center gap-3">
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1EFEB] text-sm font-semibold text-[#C6382B]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1EFEB] text-sm font-semibold text-[#E76425]">
                   {item.name?.charAt(0)?.toUpperCase() || "C"}
                 </div>
 
@@ -233,7 +233,7 @@ export default function Testimonials({
                   </p>
                 </div>
 
-                <FiArrowUpRight className="ml-auto shrink-0 text-lg text-[#C6382B] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
+                <FiArrowUpRight className="ml-auto shrink-0 text-lg text-[#E76425] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100" />
               </div>
 
             </motion.article>

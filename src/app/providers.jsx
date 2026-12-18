@@ -1,14 +1,11 @@
+"use client";
 
 import { SiteDataProvider } from "@/context/SiteDataContext";
 
-export default function RootLayout({ children }) {
+export default function Providers({ children }) {
   return (
-    <html lang="en">
-      <body>
-        <SiteDataProvider>
-          {children}
-        </SiteDataProvider>
-      </body>
-    </html>
+    <SiteDataProvider>
+      {children}
+    </SiteDataProvider>
   );
 }

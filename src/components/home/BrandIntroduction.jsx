@@ -104,13 +104,13 @@ const content = {
 
         <div className="mb-9 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-4xl">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#A92D27]">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E76425]">
               {content.eyebrow}
             </p>
 
             <h2 className="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#24211F]">
               {content.heading}
-              <span className="text-[#A92D27]">
+              <span className="text-[#E76425]">
                 {" "}{content.highlight}
               </span>
             </h2>
@@ -122,11 +122,11 @@ const content = {
 
           {/* <Link
             href={content.exploreLink}
-            className="group flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#A92D27] py-2 pl-5 pr-2 text-[11px] font-semibold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-[#211D1B]"
+            className="group flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#E76425] py-2 pl-5 pr-2 text-[11px] font-semibold uppercase tracking-wide text-white transition-colors duration-300 hover:bg-[#211D1B]"
           >
             {content.exploreText}
 
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#A92D27] transition-transform duration-300 group-hover:rotate-45">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#E76425] transition-transform duration-300 group-hover:rotate-45">
               <FiArrowUpRight size={17} />
             </span>
           </Link> */}
@@ -287,14 +287,14 @@ const content = {
                             <span className="rounded-full bg-black/50 px-3 py-1 text-[9px] text-white">
                               Before
                             </span>
-                            <span className="rounded-full bg-[#A92D27] px-3 py-1 text-[9px] text-white">
+                            <span className="rounded-full bg-[#E76425] px-3 py-1 text-[9px] text-white">
                               Hover to see after
                             </span>
                           </div>
                         )}
 
                         <div className="absolute bottom-0 right-0 z-20 rounded-tl-[16px] bg-[#F9F8F6] pb-0 pl-3 pt-2">
-                          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[9px] font-semibold text-[#292522] transition-all duration-300 group-hover/image:bg-[#A92D27] group-hover/image:text-white">
+                          <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[9px] font-semibold text-[#292522] transition-all duration-300 group-hover/image:bg-[#E76425] group-hover/image:text-white">
                             Explore
                             <FiArrowUpRight size={13} />
                           </span>
@@ -337,7 +337,7 @@ const content = {
                     handleInteraction();
                     swiperRef.current?.slidePrev();
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DAD4CE] text-[#34302C] transition-all hover:border-[#A92D27] hover:bg-[#A92D27] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DAD4CE] text-[#34302C] transition-all hover:border-[#E76425] hover:bg-[#E76425] hover:text-white"
                 >
                   <FiArrowLeft size={15} />
                 </button>
@@ -349,7 +349,7 @@ const content = {
                     handleInteraction();
                     swiperRef.current?.slideNext();
                   }}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DAD4CE] text-[#34302C] transition-all hover:border-[#A92D27] hover:bg-[#A92D27] hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DAD4CE] text-[#34302C] transition-all hover:border-[#E76425] hover:bg-[#E76425] hover:text-white"
                 >
                   <FiArrowRight size={15} />
                 </button>

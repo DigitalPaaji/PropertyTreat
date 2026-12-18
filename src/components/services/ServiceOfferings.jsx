@@ -8,13 +8,13 @@ export default function ServiceOfferings({ service }) {
 
         <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C6382B]">
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E76425]">
               EXPLORE OUR SOLUTIONS
             </p>
 
             <h2 className="max-w-2xl text-[clamp(2.3rem,4.5vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.055em]">
               Everything included in{" "}
-              <span className="text-[#C6382B]">
+              <span className="text-[#E76425]">
                 {service.title}.
               </span>
             </h2>
@@ -33,7 +33,7 @@ export default function ServiceOfferings({ service }) {
               className="group flex min-h-[120px] items-start justify-between gap-4 border-b border-r border-[#DCD5CD] bg-transparent p-6 transition duration-300 hover:bg-[#F9F8F6] md:p-8"
             >
               <div className="flex gap-4">
-                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#C6382B] transition group-hover:bg-[#C6382B] group-hover:text-white">
+                <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#E76425] transition group-hover:bg-[#E76425] group-hover:text-white">
                   <FiCheck size={14} />
                 </span>
 
@@ -50,7 +50,7 @@ export default function ServiceOfferings({ service }) {
 
               <FiArrowUpRight
                 size={16}
-                className="mt-2 shrink-0 text-[#C6382B] opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
+                className="mt-2 shrink-0 text-[#E76425] opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
               />
             </div>
           ))}
@@ -61,7 +61,7 @@ export default function ServiceOfferings({ service }) {
             {service.services.length} SOLUTIONS AVAILABLE
           </p>
 
-          <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#C6382B]">
+          <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#E76425]">
             PROPERTY TREAT CANADA
           </p>
         </div>

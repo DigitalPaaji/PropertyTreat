@@ -218,7 +218,7 @@ export default function Hero({ settings }) {
                 style={n === index ? undefined : { opacity: 0 }}
                 aria-live={n === index ? "polite" : "off"}
               >
-                <h1 className="text-[clamp(2.4rem,6.2vw,5.4rem)] font-semibold leading-[1.02] tracking-tight">
+                <h1 className="text-[clamp(2.4rem,6.2vw,4.5rem)] font-semibold leading-[1.02] tracking-tight">
                   {(slide.headingLines || []).map((line, lineIndex) => (
                     <span
                       key={`${line}-${lineIndex}`}
