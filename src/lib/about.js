@@ -1,128 +1,148 @@
+import { api } from "@/lib/api";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+export async function generateMetadata() {
+  const seo = await api
+    .getAbout()
+    .then((res) => res?.data?.seo || {})
+    .catch(() => ({}));
 
-const getArray = (value) => (Array.isArray(value) ? value : []);
+  return {
+    title: seo.title || "About Property Treat Canada",
+    description: seo.description || undefined,
+    keywords: seo.keywords?.length ? seo.keywords : undefined,
+    openGraph: seo.ogImage ? { images: [seo.ogImage] } : undefined,
+  };
+}
 
-const firstValue = (...values) =>
-  values.find((value) => value !== undefined && value !== null) ?? "";
+export default function AboutLayout({ children }) {
+  return children;
+}
 
-export const normalizeAbout = (data = {}) => ({
-  ...data,
 
-  hero: {
-    ...data.hero,
-    highlightedHeading: firstValue(
-      data.hero?.highlightedHeading,
-      data.hero?.highlight
-    ),
-    buttonText: firstValue(
-      data.hero?.buttonText,
-      data.hero?.buttonLabel
-    ),
-    buttonLink: firstValue(
-      data.hero?.buttonLink,
-      data.hero?.buttonHref,
-      "/"
-    ),
-  },
+// const API_URL =
+//   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
-  story: {
-    ...data.story,
-    highlightedHeading: firstValue(
-      data.story?.highlightedHeading,
-      data.story?.highlight
-    ),
-    paragraphs: getArray(data.story?.paragraphs),
-  },
+// const getArray = (value) => (Array.isArray(value) ? value : []);
 
-  pillarsSection: {
-    ...data.pillarsSection,
-  },
+// const firstValue = (...values) =>
+//   values.find((value) => value !== undefined && value !== null) ?? "";
 
-  pillars: getArray(data.pillars)
-    .filter((item) => item && item.enabled !== false)
-    .sort((a, b) => (a.order || 0) - (b.order || 0)),
+// export const normalizeAbout = (data = {}) => ({
+//   ...data,
 
-  servicesSection: {
-    ...data.servicesSection,
-    highlightedHeading: firstValue(
-      data.servicesSection?.highlightedHeading,
-      data.servicesSection?.highlight
-    ),
-  },
+//   hero: {
+//     ...data.hero,
+//     highlightedHeading: firstValue(
+//       data.hero?.highlightedHeading,
+//       data.hero?.highlight
+//     ),
+//     buttonText: firstValue(
+//       data.hero?.buttonText,
+//       data.hero?.buttonLabel
+//     ),
+//     buttonLink: firstValue(
+//       data.hero?.buttonLink,
+//       data.hero?.buttonHref,
+//       "/"
+//     ),
+//   },
 
-  propertySection: {
-    ...data.propertySection,
+//   story: {
+//     ...data.story,
+//     highlightedHeading: firstValue(
+//       data.story?.highlightedHeading,
+//       data.story?.highlight
+//     ),
+//     paragraphs: getArray(data.story?.paragraphs),
+//   },
 
-    residential: {
-      ...data.propertySection?.residential,
-      buttonText: firstValue(
-        data.propertySection?.residential?.buttonText,
-        data.propertySection?.residential?.buttonLabel
-      ),
-      buttonLink: firstValue(
-        data.propertySection?.residential?.buttonLink,
-        data.propertySection?.residential?.href,
-        "/"
-      ),
-    },
+//   pillarsSection: {
+//     ...data.pillarsSection,
+//   },
 
-    commercial: {
-      ...data.propertySection?.commercial,
-      buttonText: firstValue(
-        data.propertySection?.commercial?.buttonText,
-        data.propertySection?.commercial?.buttonLabel
-      ),
-      buttonLink: firstValue(
-        data.propertySection?.commercial?.buttonLink,
-        data.propertySection?.commercial?.href,
-        "/services/commercial-property-solutions"
-      ),
-    },
-  },
+//   pillars: getArray(data.pillars)
+//     .filter((item) => item && item.enabled !== false)
+//     .sort((a, b) => (a.order || 0) - (b.order || 0)),
 
-  whySection: {
-    ...data.whySection,
-    highlightedHeading: firstValue(
-      data.whySection?.highlightedHeading,
-      data.whySection?.highlight
-    ),
-    buttonText: firstValue(
-      data.whySection?.buttonText,
-      data.whySection?.buttonLabel
-    ),
-    buttonLink: firstValue(
-      data.whySection?.buttonLink,
-      data.whySection?.buttonHref,
-      "/contact"
-    ),
-  },
+//   servicesSection: {
+//     ...data.servicesSection,
+//     highlightedHeading: firstValue(
+//       data.servicesSection?.highlightedHeading,
+//       data.servicesSection?.highlight
+//     ),
+//   },
 
-  values: getArray(data.values)
-    .filter((item) => item && item.enabled !== false)
-    .sort((a, b) => (a.order || 0) - (b.order || 0)),
+//   propertySection: {
+//     ...data.propertySection,
 
-  cta: {
-    ...data.cta,
-    highlightedHeading: firstValue(
-      data.cta?.highlightedHeading,
-      data.cta?.highlight
-    ),
-  },
-});
+//     residential: {
+//       ...data.propertySection?.residential,
+//       buttonText: firstValue(
+//         data.propertySection?.residential?.buttonText,
+//         data.propertySection?.residential?.buttonLabel
+//       ),
+//       buttonLink: firstValue(
+//         data.propertySection?.residential?.buttonLink,
+//         data.propertySection?.residential?.href,
+//         "/"
+//       ),
+//     },
 
-export const getAboutData = async () => {
-  const response = await fetch(`${API_URL}/about`, {
-    method: "GET",
-    cache: "no-store",
-  });
+//     commercial: {
+//       ...data.propertySection?.commercial,
+//       buttonText: firstValue(
+//         data.propertySection?.commercial?.buttonText,
+//         data.propertySection?.commercial?.buttonLabel
+//       ),
+//       buttonLink: firstValue(
+//         data.propertySection?.commercial?.buttonLink,
+//         data.propertySection?.commercial?.href,
+//         "/services/commercial-property-solutions"
+//       ),
+//     },
+//   },
 
-  const result = await response.json();
+//   whySection: {
+//     ...data.whySection,
+//     highlightedHeading: firstValue(
+//       data.whySection?.highlightedHeading,
+//       data.whySection?.highlight
+//     ),
+//     buttonText: firstValue(
+//       data.whySection?.buttonText,
+//       data.whySection?.buttonLabel
+//     ),
+//     buttonLink: firstValue(
+//       data.whySection?.buttonLink,
+//       data.whySection?.buttonHref,
+//       "/contact"
+//     ),
+//   },
 
-  if (!response.ok || !result.success || !result.data) {
-    throw new Error(result.message || "Unable to load About page.");
-  }
+//   values: getArray(data.values)
+//     .filter((item) => item && item.enabled !== false)
+//     .sort((a, b) => (a.order || 0) - (b.order || 0)),
 
-  return normalizeAbout(result.data);
-};
+//   cta: {
+//     ...data.cta,
+//     highlightedHeading: firstValue(
+//       data.cta?.highlightedHeading,
+//       data.cta?.highlight
+//     ),
+//   },
+// });
+
+// export const getAboutData = async () => {
+//   const response = await fetch(`${API_URL}/about`, {
+//     method: "GET",
+//     cache: "no-store",
+//   });
+
+//   const result = await response.json();
+
+//   if (!response.ok || !result.success || !result.data) {
+//     throw new Error(result.message || "Unable to load About page.");
+//   }
+
+//   return normalizeAbout(result.data);
+// };

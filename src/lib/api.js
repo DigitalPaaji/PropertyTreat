@@ -94,4 +94,10 @@ updateAbout: (data) =>
 
 };
 
+
+
+
+
+
+
 export default API_URL;
