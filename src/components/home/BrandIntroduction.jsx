@@ -32,6 +32,14 @@ const getImageUrl = (image) => {
 
   if (!value) return PLACEHOLDER_IMAGE;
 
+    // Replace the old API domain in previously saved image URLs
+  if (value.includes("propertyserver.dp.digitalpaaji.com")) {
+    return value.replace(
+      "propertyserver.dp.digitalpaaji.com",
+      "api.propertytreat.ca"
+    );
+  }
+  
   if (
     value.startsWith("http://") ||
     value.startsWith("https://") ||
