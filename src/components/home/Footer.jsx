@@ -289,6 +289,24 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Bottom Credit */}
+<div className="relative z-10 border-t border-white/15">
+  <div className="mx-auto flex max-w-[1500px] flex-col items-center justify-center gap-2 px-5 py-5 text-center sm:px-8 md:px-12">
+    <p className="text-xs text-white/60">
+      Designed & Developed by{" "}
+      <a
+        href="https://digitalpaaji.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-white transition-colors duration-300 hover:text-[#ebb7b2]"
+      >
+        Digital Paaji
+      </a>.{"  "}
+      All Rights Reserved.
+    </p>
+  </div>
+</div>
     </footer>
   );
 }
